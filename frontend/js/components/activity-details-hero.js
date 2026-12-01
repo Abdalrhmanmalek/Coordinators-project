@@ -81,7 +81,7 @@
               <i data-lucide="user-cog" class="ui-icon ui-icon-xs"></i>
               <span>المنسق الميداني المسؤول</span>
             </span>
-            <span class="ad-meta-val">${formatTwoWordName(act.coordinatorName || user.name)}</span>
+            <span class="ad-meta-val">${formatTwoWordName(act.coordinatorName || (user && (user.fullName || user.name)) || 'المنسق')}</span>
           </div>
 
           <div class="ad-meta-item">

@@ -224,3 +224,38 @@
   text-overflow: ellipsis;
 }
 
+@media (max-width: 767px) {
+  .sh-s1.sh-s1 {
+    margin-bottom: 12px;
+    gap: 8px;
+  }
+
+  .sh-s2.sh-s2 {
+    padding: 12px !important;
+    margin-bottom: 12px;
+  }
+
+  .sh-s6.sh-s6 {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+
+  .sheets-toolbar {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+
+  .sheets-grid {
+    min-width: 100%;
+    font-size: 0.76rem;
+  }
+
+  .sheets-grid th,
+  .sheets-grid td {
+    padding: 8px 6px;
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+

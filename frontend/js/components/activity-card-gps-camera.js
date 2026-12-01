@@ -3,7 +3,12 @@
  */
 (function (global) {
   function initGpsCamera(ctx) {
-    const { ActivityManager, ADCO_CATALOGS, CameraCompressor, user, getCurrentActivityId, getStagedPhotos, setStagedPhotos, getBranchValue, renderActivityDetailView, showToast, refreshIcons } = ctx;
+    const {
+      ActivityManager, ADCO_CATALOGS, CameraCompressor, user, defaultBranch,
+      getCurrentActivityId, getStagedPhotos, setStagedPhotos, getBranchValue,
+      renderActivityDetailView, showToast, refreshIcons
+    } = ctx;
+    const formatDateTime = ctx.formatDateTime || global.formatDateTime || ((d) => String(d || ''));
     const activityId = typeof getCurrentActivityId === 'function' ? getCurrentActivityId() : null;
     let currentDeviceLocation = null;
     let pendingFollowupBatch = null;
@@ -33,7 +38,7 @@
 
       const activeBranchName =
         targetBranchOverride ||
-        (branchCombo && typeof branchCombo.getValue === 'function' ? branchCombo.getValue() : defaultBranch);
+        (typeof getBranchValue === 'function' ? getBranchValue() : defaultBranch);
 
       return new Promise((resolve, reject) => {
         navigator.geolocation.getCurrentPosition(
@@ -265,9 +270,10 @@
 
       try {
         showToast('جاري التحقق من إذن الموقع وفحص بصمة الصورة...', 'info');
-        const loc = await requestDeviceLocation(branchCombo ? branchCombo.getValue() : defaultBranch);
+        const activeBranch = typeof getBranchValue === 'function' ? getBranchValue() : defaultBranch;
+        const loc = await requestDeviceLocation(activeBranch);
         if (ActivityManager && typeof ActivityManager.validateBranchProximity === 'function') {
-          const prox = ActivityManager.validateBranchProximity(branchCombo ? branchCombo.getValue() : defaultBranch, loc, 150);
+          const prox = ActivityManager.validateBranchProximity(activeBranch, loc, 150);
           if (!prox.isValid) {
             throw new Error(prox.errorMessage || 'موقعك الحالي بعيد جداً عن نطاق الفرع المسجل');
           }
@@ -288,7 +294,11 @@
         `;
         previewBox.onclick = () => cameraInput.click();
 
-        document.getElementById('compression-telemetry').style.display = 'block';
+        const telWrap = document.getElementById('compression-telemetry');
+        if (telWrap) {
+          telWrap.classList.remove('is-hidden');
+          telWrap.style.display = 'block';
+        }
         document.getElementById('tel-res').textContent = `الأبعاد: ${first.width}×${first.height} px`;
         document.getElementById('tel-size').textContent = `الحجم المضغوط: ${first.sizeKb} KB | مصدر: ${meta.originBadge || 'كاميرا'}`;
 
@@ -306,7 +316,11 @@
       }
     });
 
-    return { requestDeviceLocation, getDeviceLocation: () => currentDeviceLocation };
+    return {
+      requestDeviceLocation,
+      getDeviceLocation: () => currentDeviceLocation,
+      getInitialPhotos: () => initialProcessedPhotos
+    };
   }
   global.ActivityCardGpsCamera = { init: initGpsCamera };
 })(typeof window !== 'undefined' ? window : globalThis);

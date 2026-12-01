@@ -37,14 +37,15 @@
     const isActivityActive = !isClosed && (act.reviewStatus === 'ACCEPTED' || act.status === 'Accepted' || act.status === 'نشط' || !act.status);
     const canRequestClosure = isCoordOrSupervisor && isActivityActive && !isClosureRequested;
     const fallbackThumb = isSub ? '../assets/images/fathalla-branch.avif' : './assets/images/fathalla-branch.avif';
+    const notePreview = act.supervisorNotes ? String(act.supervisorNotes).trim() : '';
 
     return `
-      <div class="activity-card-item" data-act-id="${act.id}" role="button" tabindex="0" style="cursor: pointer;" title="اضغط لفتح سجل المراجعات وتفاصيل النشاط بالكامل" onclick="if(!event.target.closest('button')) { window.location.href='${detailsUrl}'; }">
+      <div class="activity-card-item" data-act-id="${act.id}" data-href="${detailsUrl}" role="button" tabindex="0" style="cursor: pointer;" title="اضغط لفتح سجل المراجعات وتفاصيل النشاط بالكامل">
         <div class="activity-card-head">
-          <img src="${act.photoUrl || fallbackThumb}" alt="${act.client}" class="activity-card-thumb" onerror="this.onerror=null; this.src='${fallbackThumb}';" />
+          <img src="${act.photoUrl || fallbackThumb}" alt="${act.client}" class="activity-card-thumb" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='${fallbackThumb}';" />
           <div class="db-s17">
             <div class="db-s18">
-              <strong class="db-s19">${act.client}</strong>
+              <strong class="db-s19 text-clamp-2">${act.client}</strong>
               <div class="db-s20">
                 ${isClosed ? `<span class="badge badge-success db-s21">منتهي</span>` : isClosureRequested ? `<span class="badge badge-warning db-s21">طلب إنهاء</span>` : ''}
                 ${typeof ctx.renderStatusBadge === 'function' ? ctx.renderStatusBadge(act) : `<span class="badge badge-mint">${act.reviewStatus || act.status || 'Active'}</span>`}
@@ -52,7 +53,7 @@
             </div>
             <div class="branch-card-sub" style="margin-bottom: 4px;">
               <i data-lucide="map-pin" class="ui-icon ui-icon-xs"></i>
-              <span>${act.branch}</span>
+              <span class="text-clamp-1">${act.branch}</span>
             </div>
             <p class="db-s22" style="margin-bottom: 4px;">
               <strong>${act.activity || '-'}</strong>
@@ -67,7 +68,7 @@
                 </span>
               </div>
               <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">
-                <span style="font-size: 0.72rem; color: var(--adco-gray-600); font-weight: 600;">العلامات:</span>
+                <span class="desktop-only" style="font-size: 0.72rem; color: var(--adco-gray-600); font-weight: 600;">العلامات:</span>
                 ${brandsList.map((b) => `<span class="badge badge-outline-brand" style="font-size: 0.70rem; padding: 1px 6px; background: rgba(15, 118, 110, 0.06); border: 1px solid rgba(15, 118, 110, 0.2); color: var(--adco-green-deep);">${b}</span>`).join('')}
               </div>
             </div>
@@ -79,28 +80,30 @@
             <span class="branch-meta-label">المنسق</span>
             <span class="branch-meta-val">${(typeof formatTwoWordName === 'function' ? formatTwoWordName(act.coordinatorName) : act.coordinatorName) || '-'}</span>
           </div>
-          <div class="branch-meta-item">
+          <div class="branch-meta-item desktop-only">
             <span class="branch-meta-label">المشرف</span>
             <span class="branch-meta-val">${supervisorLabel}</span>
           </div>
-          <div class="branch-meta-item full-span">
+          <div class="branch-meta-item full-span desktop-only">
             <span class="branch-meta-label">الموقع</span>
             <span class="branch-meta-val">${locAddress}</span>
           </div>
         </div>
 
+        ${notePreview ? `<div class="activity-desktop-note desktop-only text-clamp-2">${notePreview}</div>` : ''}
+
         <!-- Direct Action Bar: Inside the Branch Card -->
         <div class="activity-card-action-bar" style="margin-top: 12px;">
-          <button type="button" class="btn btn-secondary btn-sm btn-open-card-details" data-act-id="${act.id}" title="فتح سجل المراجعات والجولات وتوجيهات مدير التسويق" onclick="event.stopPropagation(); window.location.href='${detailsUrl}';">
+          <button type="button" class="btn btn-secondary btn-sm btn-open-card-details" data-act-id="${act.id}" title="فتح سجل المراجعات والجولات وتوجيهات مدير التسويق">
             <i data-lucide="calendar-clock" class="ui-icon ui-icon-xs"></i>
             <span>المراجعات (${roundsCount})</span>
           </button>
-          <button type="button" class="btn btn-primary btn-sm btn-quick-add-photo" data-act-id="${act.id}" title="إضافة متابعة جديدة والتقاط الصور لهذا النشاط" onclick="event.stopPropagation(); window.location.href='${newFollowUpUrl}';">
+          <button type="button" class="btn btn-primary btn-sm btn-quick-add-photo" data-act-id="${act.id}" title="إضافة متابعة جديدة والتقاط الصور لهذا النشاط">
             <i data-lucide="camera" class="ui-icon ui-icon-xs"></i>
             <span>متابعة</span>
           </button>
           ${canRequestClosure ? `
-            <button type="button" class="btn btn-secondary btn-sm btn-card-closure-req" data-act-id="${act.id}" title="تقديم طلب إنهاء وتفكيك النشاط لمدير التسويق" onclick="event.stopPropagation(); window.location.href='${closureReqUrl}';">
+            <button type="button" class="btn btn-secondary btn-sm btn-card-closure-req" data-act-id="${act.id}" title="تقديم طلب إنهاء وتفكيك النشاط لمدير التسويق">
               <i data-lucide="archive" class="ui-icon ui-icon-xs"></i>
               <span>طلب إنهاء</span>
             </button>

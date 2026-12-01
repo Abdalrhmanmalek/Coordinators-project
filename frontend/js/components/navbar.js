@@ -43,16 +43,16 @@ export class NavbarComponent {
     const path = window.location.pathname;
 
     const coordinatorLinks = [
-      { id: 'dashboard', label: 'الرئيسية', icon: 'house', href: `${prefix}dashboard.html` },
+      { id: 'dashboard', label: 'الرئيسية', icon: 'layout-dashboard', href: `${prefix}dashboard.html` },
       { id: 'activity-card', label: 'نشاط جديد', icon: 'plus-circle', href: `${prefix}activity-card.html` },
       { id: 'leaderboard', label: 'المتصدرين', icon: 'trophy', href: `${prefix}leaderboard.html` }
     ];
 
     const managerLinks = [
-      { id: 'supervisor', label: 'الإشراف', icon: 'house', href: `${prefix}supervisor-panel.html` },
-      { id: 'sheets', label: 'التقارير', icon: 'table-2', href: `${prefix}sheets-view.html` },
+      { id: 'supervisor', label: 'الإشراف', icon: 'shield-check', href: `${prefix}supervisor-panel.html` },
+      { id: 'sheets', label: 'التقارير', icon: 'file-spreadsheet', href: `${prefix}sheets-view.html` },
       { id: 'analytics', label: 'التحليلات', icon: 'bar-chart-3', href: `${prefix}analytics.html` },
-      { id: 'dashboard', label: 'الأنشطة', icon: 'shield-check', href: `${prefix}dashboard.html` },
+      { id: 'dashboard', label: 'الأنشطة', icon: 'layout-dashboard', href: `${prefix}dashboard.html` },
       { id: 'leaderboard', label: 'المتصدرين', icon: 'trophy', href: `${prefix}leaderboard.html` }
     ];
 
@@ -60,27 +60,20 @@ export class NavbarComponent {
     const userName = user ? (user.fullName || user.name || 'المستخدم') : 'المستخدم';
     const roleLabel = isManager ? 'مسؤول التسويق' : isCoordSup ? 'مشرف منسق' : 'منسق ميداني';
 
-    const dashUrl = `${prefix}dashboard.html`;
+    const dashUrl = isManager ? `${prefix}supervisor-panel.html` : `${prefix}dashboard.html`;
     const leaderUrl = `${prefix}leaderboard.html`;
     const pageTitle = this.getPageTitle(path);
 
     mount.innerHTML = `
       <header id="app-navbar" class="web-top-navbar top-navbar" role="banner">
         <div class="web-navbar-inner">
-          <!-- Right: Logo & Platform Title -->
-          <a href="${dashUrl}" class="web-brand-group">
-            <img src="${assetsPrefix}images/ADCO-logo.avif" alt="ADCO Logo" class="web-brand-logo" />
+          <a href="${dashUrl}" class="web-brand-group" aria-label="شركة أدكو ADCO">
+            <img src="${assetsPrefix}images/ADCO-logo.avif" alt="ADCO Logo" class="web-brand-logo" decoding="async" />
             <div class="web-brand-text">
               <span class="web-brand-title">شركة الاسكندريه للكيماويات و المنظفات (ADCO)</span>
             </div>
           </a>
 
-          <!-- Mobile Center Page Title Badge: Clean page name pill, NEVER brand text -->
-          <div class="web-mobile-center-title" id="web-mobile-title-badge" title="${pageTitle}">
-            <span class="wmct-name">${pageTitle}</span>
-          </div>
-
-          <!-- Center: Primary Desktop Links with Crisp Bold Typography -->
           <nav class="web-nav-links" role="navigation" aria-label="روابط المنظومة الرئيسية">
             ${navLinks
               .map((link) => {
@@ -95,7 +88,19 @@ export class NavbarComponent {
               .join('')}
           </nav>
 
-          <!-- Left: User Profile Pill, Rank Badge & Logout -->
+          <nav class="web-mobile-icon-nav" id="web-mobile-icon-nav" role="navigation" aria-label="التنقل السريع" data-active-title="${pageTitle}">
+            ${navLinks
+              .map((link) => {
+                const isActive = path.includes(link.id) || (link.id === 'dashboard' && (path.endsWith('/') || path.endsWith('/index.html')));
+                return `
+                  <a href="${link.href}" class="mobile-nav-icon-btn ${isActive ? 'active' : ''}" data-nav-id="${link.id}" aria-label="${link.label}" title="${link.label}" ${isActive ? 'aria-current="page"' : ''}>
+                    <i data-lucide="${link.icon}" class="ui-icon ui-icon-md"></i>
+                  </a>
+                `;
+              })
+              .join('')}
+          </nav>
+
           <div class="web-user-group">
             ${
               !isManager
@@ -111,38 +116,11 @@ export class NavbarComponent {
             <button type="button" class="web-profile-btn" id="navbar-profile-btn" data-action="open-profile" style="cursor: pointer;" title="${userName} - ${roleLabel}" aria-label="الملف الشخصي">
               <i data-lucide="user" class="ui-icon ui-icon-md"></i>
             </button>
-
-            <!-- Mobile Hamburger Toggle -->
-            <button type="button" class="web-mobile-toggle" id="web-mobile-menu-btn" aria-label="قائمة الخيارات" title="فتح القائمة الرئيسية">
-              <i data-lucide="menu" class="ui-icon ui-icon-md"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Mobile Drawer -->
-        <div class="web-mobile-drawer" id="web-mobile-drawer">
-          <div class="web-mobile-drawer-header">
-            <span>القائمة الرئيسية</span>
-            <button type="button" class="web-mobile-drawer-close" id="web-mobile-drawer-close" aria-label="إغلاق"><i data-lucide="x" class="ui-icon ui-icon-sm"></i></button>
-          </div>
-          <div class="web-mobile-drawer-nav">
-            ${navLinks
-              .map((link) => {
-                const isActive = path.includes(link.id);
-                return `
-                  <a href="${link.href}" class="web-mobile-drawer-item ${isActive ? 'active' : ''}" data-nav-id="${link.id}">
-                    <i data-lucide="${link.icon}" class="ui-icon ui-icon-md"></i>
-                    <span>${link.label}</span>
-                  </a>
-                `;
-              })
-              .join('')}
           </div>
         </div>
       </header>
     `;
 
-    // Wire up events
     const profileTrigger = mount.querySelector('#navbar-profile-btn');
     if (profileTrigger) {
       profileTrigger.addEventListener('click', () => {
@@ -150,27 +128,6 @@ export class NavbarComponent {
           window.AppRouter.openProfileModal();
         } else if (typeof window !== 'undefined' && window.ProfileModal && typeof window.ProfileModal.open === 'function') {
           window.ProfileModal.open(user);
-        } else {
-          ProfileModal.open(user);
-        }
-      });
-    }
-
-    const toggleBtn = mount.querySelector('#web-mobile-menu-btn');
-    const drawer = mount.querySelector('#web-mobile-drawer');
-    const drawerClose = mount.querySelector('#web-mobile-drawer-close');
-
-    if (toggleBtn && drawer) {
-      toggleBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        drawer.classList.toggle('open');
-      });
-      if (drawerClose) {
-        drawerClose.addEventListener('click', () => drawer.classList.remove('open'));
-      }
-      document.addEventListener('click', (e) => {
-        if (!drawer.contains(e.target) && !toggleBtn.contains(e.target)) {
-          drawer.classList.remove('open');
         }
       });
     }

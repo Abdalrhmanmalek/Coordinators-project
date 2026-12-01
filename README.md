@@ -1,4 +1,4 @@
-﻿# (ADCO) شركة الإسكندرية للكيماويات والمنظفات — Field Operations Platform
+# (ADCO) شركة الإسكندرية للكيماويات والمنظفات — Field Operations Platform
 
 > **Enterprise Field Marketing, Merchandising & Evaluation PWA**  
 > **Architecture:** Modular Vanilla JS (`≤ 350` lines/file) + Compiled CSS (`app.min.css`) + Offline-First Service Worker  
@@ -45,6 +45,8 @@ All engineering documentation is organized into **`doc/frontend/`** and **`doc/b
 | [File Structure](./doc/frontend/file-structure.md) | Complete `frontend/` directory tree, CSS cascade & module inventory |
 | [Frontend Guardrails](./doc/frontend/guardrails.md) | Coding rules, cache busting, zero-emoji policy & regression prevention |
 | [Frontend Audit Result](./doc/frontend/audit-result.md) | Runtime page, state, and component audit reference |
+| [Page Flow Diagram](./doc/frontend/page-flow-diagram.md) | Mermaid navigation, modal/drawer flows, and PC vs. Mobile comparison |
+| [Frontend Audit Report](./doc/frontend/frontend-audit-report.md) | End-to-end audit fixes, Before/After performance benchmarks, and visual QA results |
 
 ### Backend Documentation ([`doc/backend/`](./doc/backend/))
 | Document | Description |

@@ -51,10 +51,11 @@
     const ratings = filtered
       .map((a) => ActivityManager.computeOverallRating(a).overallRating)
       .filter((v) => v !== null);
-    const avgScore =
+    const rawAvg =
       ratings.length > 0
-        ? (ratings.reduce((s, x) => s + Number(x), 0) / ratings.length).toFixed(1)
-        : '9.0';
+        ? ratings.reduce((s, x) => s + Number(x), 0) / ratings.length
+        : 9.0;
+    const avgScore = (rawAvg > 10 ? rawAvg / 10 : rawAvg).toFixed(1);
 
     const weightedList = filtered.map((a) => ActivityManager.computeWeightedEvaluation(a).totalWeightedScore);
     const avgWeighted =
@@ -78,16 +79,23 @@
     setRingOffset('ring-gps-circle', filtered.length > 0 ? 98 : 0);
 
     if (global.AnalyticsCharts) {
-      global.AnalyticsCharts.renderBrandShareHistogram(filtered, {
-        selectedBrand: histBrandSelect ? histBrandSelect.value : 'فلفيتا',
-        selectedActType: histActTypeSelect ? histActTypeSelect.value : 'ALL',
-        selectedTimeRange: histTimeRangeSelect ? histTimeRangeSelect.value : 'ALL'
-      });
-      global.AnalyticsCharts.renderActivityBrandPieChart(
-        filtered,
-        pieActTypeSelect ? pieActTypeSelect.value : 'جندولة'
-      );
-      global.AnalyticsCharts.renderDisplayTypeVerticalBars(filtered);
+      const renderCharts = () => {
+        global.AnalyticsCharts.renderBrandShareHistogram(filtered, {
+          selectedBrand: histBrandSelect ? histBrandSelect.value : 'فلفيتا',
+          selectedActType: histActTypeSelect ? histActTypeSelect.value : 'ALL',
+          selectedTimeRange: histTimeRangeSelect ? histTimeRangeSelect.value : 'ALL'
+        });
+        global.AnalyticsCharts.renderActivityBrandPieChart(
+          filtered,
+          pieActTypeSelect ? pieActTypeSelect.value : 'جندولة'
+        );
+        global.AnalyticsCharts.renderDisplayTypeVerticalBars(filtered);
+      };
+      if (typeof global.requestAnimationFrame === 'function') {
+        global.requestAnimationFrame(renderCharts);
+      } else {
+        renderCharts();
+      }
     }
   }
 

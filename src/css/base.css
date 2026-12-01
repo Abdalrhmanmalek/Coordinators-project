@@ -77,6 +77,57 @@ body {
   display: none !important;
 }
 
+.mobile-only {
+  display: none !important;
+}
+
+@media (max-width: 767px) {
+  .desktop-only,
+  .desktop-grid-only,
+  .col-desktop-only {
+    display: none !important;
+  }
+  .mobile-only {
+    display: block !important;
+  }
+}
+
+.text-clamp-1,
+.text-clamp-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.text-clamp-1 {
+  -webkit-line-clamp: 1;
+}
+.text-clamp-2 {
+  -webkit-line-clamp: 2;
+}
+
+/* Global Boxed-Text Integrity: Zero Overflow Inside Flex/Grid Containers */
+.card,
+.kpi-card,
+.kpi-card > div,
+.branch-master-card,
+.branch-card-top > div,
+.activity-card-item,
+.activity-card-head > div,
+.supervisor-activity-card,
+.sp-card-details-col,
+.eval-info-box,
+.ad-meta-item,
+.ad-hero-details,
+.ad-round-content,
+.top-card-meta,
+.ranking-row,
+.ranking-row > div {
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
 /* Lucide Icons & Universal Vector Icons */
 .lucide,
 svg[data-lucide],

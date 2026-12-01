@@ -163,19 +163,18 @@
       const assetsPrefix = isHttp ? '/assets/' : (isSubPage ? '../assets/' : './assets/');
       const path = window.location.pathname;
 
-      // Clean, zero-emoji navigation links
       const coordinatorLinks = [
-        { id: 'dashboard', label: 'الرئيسية', icon: 'house', href: `${prefix}dashboard.html` },
-        { id: 'activity-card', label: 'نشاط جديد', icon: 'plus-circle', href: `${prefix}activity-card.html` },
-        { id: 'leaderboard', label: 'المتصدرين', icon: 'trophy', href: `${prefix}leaderboard.html` }
+        { id: 'dashboard', label: 'الرئيسية', icon: 'layout-dashboard', mobileIcon: 'layout-dashboard', href: `${prefix}dashboard.html` },
+        { id: 'activity-card', label: 'نشاط جديد', icon: 'plus-circle', mobileIcon: 'plus-circle', href: `${prefix}activity-card.html` },
+        { id: 'leaderboard', label: 'المتصدرين', icon: 'trophy', mobileIcon: 'trophy', href: `${prefix}leaderboard.html` }
       ];
 
       const supervisorLinks = [
-        { id: 'supervisor', label: 'الإشراف', icon: 'house', href: `${prefix}supervisor-panel.html` },
-        { id: 'sheets', label: 'التقارير', icon: 'table-2', href: `${prefix}sheets-view.html` },
-        { id: 'analytics', label: 'التحليلات', icon: 'bar-chart-3', href: `${prefix}analytics.html` },
-        { id: 'dashboard', label: 'الأنشطة', icon: 'shield-check', href: `${prefix}dashboard.html` },
-        { id: 'leaderboard', label: 'المتصدرين', icon: 'trophy', href: `${prefix}leaderboard.html` }
+        { id: 'supervisor', label: 'الإشراف', icon: 'shield-check', mobileIcon: 'shield-check', href: `${prefix}supervisor-panel.html` },
+        { id: 'sheets', label: 'التقارير', icon: 'file-spreadsheet', mobileIcon: 'file-spreadsheet', href: `${prefix}sheets-view.html` },
+        { id: 'analytics', label: 'التحليلات', icon: 'bar-chart-3', mobileIcon: 'bar-chart-3', href: `${prefix}analytics.html` },
+        { id: 'dashboard', label: 'الأنشطة', icon: 'layout-dashboard', mobileIcon: 'layout-dashboard', href: `${prefix}dashboard.html` },
+        { id: 'leaderboard', label: 'المتصدرين', icon: 'trophy', mobileIcon: 'trophy', href: `${prefix}leaderboard.html` }
       ];
 
       const navLinks = isSupervisor ? supervisorLinks : coordinatorLinks;
@@ -189,14 +188,10 @@
         console.warn('Navbar pending review count error:', err);
       }
 
-      const avatarSrc = isSupervisor
-        ? `${assetsPrefix}images/avatar-supervisor.avif`
-        : `${assetsPrefix}images/avatar-coordinator.avif`;
-
       const userName = user ? (user.fullName || user.name || 'المستخدم') : 'المستخدم';
       const roleLabel = isManager ? 'مسؤول التسويق' : isCoordSupervisor ? 'مشرف منسق' : 'منسق ميداني';
 
-      const dashUrl = `${prefix}dashboard.html`;
+      const dashUrl = isSupervisor ? `${prefix}supervisor-panel.html` : `${prefix}dashboard.html`;
       const leaderUrl = `${prefix}leaderboard.html`;
       const pageTitle = this.getPageTitle(path);
 
@@ -204,14 +199,14 @@
         <header id="app-navbar" class="web-top-navbar top-navbar" role="banner">
           <div class="web-navbar-inner">
             <!-- Right: Logo & Platform Title -->
-            <a href="${dashUrl}" class="web-brand-group">
-              <img src="${assetsPrefix}images/ADCO-logo.avif" alt="ADCO Logo" class="web-brand-logo" />
+            <a href="${dashUrl}" class="web-brand-group" aria-label="شركة أدكو ADCO">
+              <img src="${assetsPrefix}images/ADCO-logo.avif" alt="ADCO Logo" class="web-brand-logo" decoding="async" />
               <div class="web-brand-text">
                 <span class="web-brand-title">شركة الاسكندريه للكيماويات و المنظفات (ADCO)</span>
               </div>
             </a>
 
-            <!-- Center: Navigation Links with Crisp Bold Typography & Instant SPA Switching -->
+            <!-- Center (Desktop >= 769px): Navigation Links with Crisp Bold Typography & Instant SPA Switching -->
             <nav class="web-nav-links" role="navigation" aria-label="روابط المنظومة الرئيسية">
               ${navLinks
                 .map((link) => {
@@ -228,12 +223,23 @@
                 .join('')}
             </nav>
 
-            <!-- Center Mobile Page Title Badge: Clean page name pill, NEVER brand text -->
-            <div class="web-mobile-center-title" id="web-mobile-title-badge" title="${pageTitle}">
-              <span class="wmct-name">${pageTitle}</span>
-            </div>
+            <!-- Center (Mobile < 768px): Sleek Icon-Only Navigation Strip -->
+            <nav class="web-mobile-icon-nav" id="web-mobile-icon-nav" role="navigation" aria-label="التنقل السريع" data-active-title="${pageTitle}">
+              ${navLinks
+                .map((link) => {
+                  const isActive = path.includes(link.id) || (link.id === 'dashboard' && (path.endsWith('/') || path.endsWith('/index.html')));
+                  const showPendingBadge = isSupervisor && link.id === 'supervisor' && pendingReviewCount > 0;
+                  return `
+                    <a href="${link.href}" class="mobile-nav-icon-btn ${isActive ? 'active' : ''}" data-nav-id="${link.id}" aria-label="${link.label}" title="${link.label}" ${isActive ? 'aria-current="page"' : ''}>
+                      <i data-lucide="${link.mobileIcon}" class="ui-icon ui-icon-md"></i>
+                      ${showPendingBadge ? `<span class="mobile-nav-badge" title="${pendingReviewCount} أنشطة بانتظار التقييم">${pendingReviewCount}</span>` : ''}
+                    </a>
+                  `;
+                })
+                .join('')}
+            </nav>
 
-            <!-- Left: Rank, Profile & Logout -->
+            <!-- Left: Rank & Profile -->
             <div class="web-user-group">
               ${
                 user
@@ -254,64 +260,18 @@
                 </button>
               `
                   : `
-                <a href="${prefix}login.html" class="btn btn-primary btn-sm">
+                <a href="${prefix}login.html" class="btn btn-primary btn-sm" aria-label="تسجيل دخول">
                   <i data-lucide="log-in" class="ui-icon ui-icon-sm"></i>
-                  <span>تسجيل دخول</span>
+                  <span class="desktop-only">تسجيل دخول</span>
                 </a>
               `
               }
-
-              <!-- Mobile Menu Toggle Button (Menu Icon) -->
-              <button type="button" class="web-mobile-toggle" id="web-mobile-menu-btn" aria-label="قائمة الخيارات" title="فتح القائمة الرئيسية">
-                <i data-lucide="menu" class="ui-icon ui-icon-md"></i>
-              </button>
-            </div>
-          </div>
-
-          <!-- Mobile Dropdown Menu Drawer -->
-          <div class="web-mobile-drawer" id="web-mobile-drawer">
-            <div class="web-mobile-drawer-header">
-              <span>القائمة الرئيسية</span>
-              <button type="button" class="web-mobile-drawer-close" id="web-mobile-drawer-close" aria-label="إغلاق"><i data-lucide="x" class="ui-icon ui-icon-sm"></i></button>
-            </div>
-            <div class="web-mobile-drawer-nav">
-              ${navLinks
-                .map((link) => {
-                  const isActive = path.includes(link.id);
-                  return `
-                    <a href="${link.href}" class="web-mobile-drawer-item ${isActive ? 'active' : ''}" data-nav-id="${link.id}">
-                      <i data-lucide="${link.icon}" class="ui-icon ui-icon-md"></i>
-                      <span>${link.label}</span>
-                    </a>
-                  `;
-                })
-                .join('')}
             </div>
           </div>
         </header>
       `;
 
-      // Wire up mobile toggle
-      const toggleBtn = document.getElementById('web-mobile-menu-btn');
-      const drawer = document.getElementById('web-mobile-drawer');
-      const drawerClose = document.getElementById('web-mobile-drawer-close');
-
-      if (toggleBtn && drawer) {
-        toggleBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          drawer.classList.toggle('open');
-        });
-        if (drawerClose) {
-          drawerClose.addEventListener('click', () => drawer.classList.remove('open'));
-        }
-        document.addEventListener('click', (e) => {
-          if (!drawer.contains(e.target) && !toggleBtn.contains(e.target)) {
-            drawer.classList.remove('open');
-          }
-        });
-      }
-
-      // Profile modal trigger (delegated on document + direct binding for reliability across SPA routes)
+      // Profile modal trigger (delegated on document for reliability across SPA routes)
       if (!this._profileTriggerBound) {
         this._profileTriggerBound = true;
         document.addEventListener('click', (e) => {

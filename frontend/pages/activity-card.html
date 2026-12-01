@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 
 <head>
@@ -10,7 +10,8 @@
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     window.scrollTo(0, 0);
   </script>
-    <link rel="stylesheet" href="../css/app.min.css?v=9" />
+    <link rel="stylesheet" href="../css/app.min.css?v=10" />
+    <link rel="icon" type="image/avif" href="../assets/images/ADCO-logo.avif" />
 <script src="../js/vendor/lucide.min.js"></script>
 </head>
 
@@ -103,8 +104,7 @@
                   <label class="form-label ac-s12">المنتجات المشاركة *</label>
                 </div>
                 <div class="product-actions-group">
-                  <button type="button" class="btn btn-primary btn-sm" id="btn-open-product-modal"
-                    onclick="openProductModal()">
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-open-product-modal">
                     <i data-lucide="plus-circle" class="ui-icon ui-icon-sm"></i>
                     <span>إضافة منتج</span>
                   </button>
@@ -351,25 +351,21 @@
 
 
   <!-- 4-Level Cascading Product Picker Modal -->
-  <div class="modal-overlay custom-modal-backdrop ac-s69" id="product-picker-modal"
-    onclick="if(event.target === this) { if(window.closeProductModal) window.closeProductModal(); else { this.style.display='none'; this.classList.remove('active'); } }">
+  <div class="modal-overlay custom-modal-backdrop ac-s69" id="product-picker-modal">
     <div class="modal-sheet custom-modal-card ac-s70" onclick="event.stopPropagation()">
       <div class="ac-s71">
         <h3 class="ac-s72">
           <i data-lucide="plus-circle" class="ui-icon ui-icon-md"></i>
           <span>إضافة منتج</span>
         </h3>
-        <button class="ac-s73" type="button" id="close-product-modal-btn"
-          onclick="if(window.closeProductModal) window.closeProductModal(); else { const m = document.getElementById('product-picker-modal'); if(m){ m.style.display='none'; m.classList.remove('active'); } }"
-          title="إغلاق">&times;</button>
+        <button class="ac-s73" type="button" id="close-product-modal-btn" title="إغلاق">&times;</button>
       </div>
       <div class="ac-s34">
         <div class="ac-s75">
           <!-- 1. Brand -->
           <div class="form-group">
             <label class="form-label ac-s76" for="picker-brand">العلامة التجارية *</label>
-            <select id="picker-brand" class="form-select ac-s77"
-              onchange="if(window.syncCascade) window.syncCascade(this.value);">
+            <select id="picker-brand" class="form-select ac-s77">
               <option value="فلفيتا" selected>فلفيتا</option>
               <option value="جلاسي">جلاسي</option>
               <option value="ديفا">ديفا</option>
@@ -384,8 +380,7 @@
           <!-- 2. Main Group -->
           <div class="form-group">
             <label class="form-label ac-s76" for="picker-main-group">المجموعة الرئيسية *</label>
-            <select id="picker-main-group" class="form-select ac-s77"
-              onchange="if(window.syncCascade) window.syncCascade(document.getElementById('picker-brand').value, this.value);">
+            <select id="picker-main-group" class="form-select ac-s77">
               <option value="معطرات الأقمشة" selected>معطرات الأقمشة</option>
               <option value="منظفات الملابس">منظفات الملابس</option>
             </select>
@@ -394,8 +389,7 @@
           <!-- 3. Sub Group -->
           <div class="form-group">
             <label class="form-label ac-s76" for="picker-sub-group">المجموعة الفرعية *</label>
-            <select id="picker-sub-group" class="form-select ac-s77"
-              onchange="if(window.syncCascade) window.syncCascade(document.getElementById('picker-brand').value, document.getElementById('picker-main-group').value, this.value);">
+            <select id="picker-sub-group" class="form-select ac-s77">
               <option value="معطر مركز" selected>معطر مركز</option>
               <option value="معطر عادي">معطر عادي</option>
             </select>
@@ -413,9 +407,8 @@
         </div>
       </div>
       <div class="ac-s78">
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-product-modal"
-          onclick="if(window.closeProductModal) window.closeProductModal(); else { const m = document.getElementById('product-picker-modal'); if(m){ m.style.display='none'; m.classList.remove('active'); } }">إلغاء</button>
-        <button type="button" class="btn btn-primary btn-sm" id="btn-confirm-add-product" onclick="confirmAddProduct()">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-product-modal">إلغاء</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-confirm-add-product">
           <i data-lucide="plus" class="ui-icon ui-icon-sm"></i>
           <span>إضافة منتج</span>
         </button>
@@ -444,9 +437,9 @@
   <script src="../js/services/activity-submission.service.js"></script>
   <script src="../js/services/activity-lifecycle.service.js"></script>
   <script src="../js/activity-manager.js"></script>
-  <script src="../js/components/profile-modal.js?v=9"></script>
+  <script src="../js/components/profile-modal.js?v=10"></script>
   <script src="../js/components/router-lifecycle.js"></script>
-  <script src="../js/app.js?v=9"></script>
+  <script src="../js/app.js?v=10"></script>
   <script src="../js/components/product-modal.js"></script>
   <script src="../js/components/activity-card-products.js"></script>
   <script src="../js/components/activity-card-modals.js"></script>

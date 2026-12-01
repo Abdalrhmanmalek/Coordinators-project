@@ -80,13 +80,13 @@
             <div class="ad-round-body-grid">
               <div>
                 <div class="ad-round-photo-wrap" data-round-idx="${idx}" data-photo-idx="0" data-img-url="${leadPhotoUrl}" data-img-title="${round.roundTitle || ''}" title="اضغط للتكبير">
-                  <img src="${leadPhotoUrl}" alt="${round.roundTitle || ''}" onerror="this.onerror=null; this.src='../assets/images/fathalla-branch.avif';" />
+                  <img src="${leadPhotoUrl}" alt="${round.roundTitle || ''}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='../assets/images/fathalla-branch.avif';" />
                 </div>
                 ${roundPhotos.length > 1 ? `
                   <div class="followup-round-thumbs-grid">
                     ${roundPhotos.map((p, pIdx) => `
                       <button type="button" class="followup-round-thumb" data-round-idx="${idx}" data-photo-idx="${pIdx}" title="عرض الصورة ${pIdx + 1} من ${roundPhotos.length}">
-                        <img src="${p.url}" alt="${round.roundTitle || ''} - ${pIdx + 1}" onerror="this.onerror=null; this.src='../assets/images/fathalla-branch.avif';" />
+                        <img src="${p.url}" alt="${round.roundTitle || ''} - ${pIdx + 1}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='../assets/images/fathalla-branch.avif';" />
                       </button>
                     `).join('')}
                   </div>

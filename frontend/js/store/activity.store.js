@@ -32,9 +32,13 @@
         });
 
         // Upgrade legacy cartoon SVG placeholders to high-res realistic retail shelf photos
-        const realisticPhoto = './assets/images/fathalla-branch.avif';
+        const isHttp = typeof window !== 'undefined' && /^https?:$/.test(window.location.protocol);
+        const isSub = typeof window !== 'undefined' && window.location.pathname.includes('/pages/');
+        const realisticPhoto = isHttp
+          ? '/assets/images/fathalla-branch.avif'
+          : (isSub ? '../assets/images/fathalla-branch.avif' : './assets/images/fathalla-branch.avif');
         list.forEach((act) => {
-          if (!act.photoUrl || act.photoUrl.includes('fathalla-branch.avif')) {
+          if (!act.photoUrl || (act.photoUrl.includes('fathalla-branch.avif') && act.photoUrl !== realisticPhoto)) {
             act.photoUrl = realisticPhoto;
             updated = true;
           }
@@ -42,7 +46,7 @@
             act.followUpHistory.forEach((s) => {
               if (Array.isArray(s.photos)) {
                 s.photos.forEach((p) => {
-                  if (!p.photoUrl || p.photoUrl.includes('fathalla-branch.avif')) {
+                  if (!p.photoUrl || (p.photoUrl.includes('fathalla-branch.avif') && p.photoUrl !== realisticPhoto)) {
                     p.photoUrl = realisticPhoto;
                     updated = true;
                   }
@@ -65,6 +69,15 @@
       try {
         localStorage.setItem(STORAGE_KEY_ACTIVITIES, JSON.stringify(activities));
       } catch {}
+    }
+
+    static updateActivity(id, updatedObj) {
+      const all = this.getAllActivities();
+      const idx = all.findIndex((a) => a.id === id);
+      if (idx === -1) return null;
+      all[idx] = { ...all[idx], ...updatedObj };
+      this.saveAllActivities(all);
+      return all[idx];
     }
 
     static getActivityById(id) {

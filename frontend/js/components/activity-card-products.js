@@ -37,20 +37,24 @@
       selectedProductsListEl.innerHTML = selectedProducts
         .map((p, index) => `
           <div style="display: flex; justify-content: space-between; align-items: center; background: #ffffff; border: 1px solid var(--adco-gray-200); border-radius: var(--radius-sm); padding: 10px 14px; gap: 10px;">
-            <div style="display: flex; flex-direction: column; gap: 4px;">
+            <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0;">
               <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
                 <span class="badge badge-mint" style="font-weight: 700;">${p.brand}</span>
                 <span style="font-size: 0.76rem; color: var(--adco-gray-600); background: var(--adco-gray-100); padding: 2px 8px; border-radius: var(--radius-full);">${p.mainGroup} &rsaquo; ${p.subGroup}</span>
               </div>
-              <strong style="font-size: 0.88rem; color: var(--adco-green-deep);">${p.sku}</strong>
+              <strong style="font-size: 0.88rem; color: var(--adco-green-deep); overflow-wrap: break-word;">${p.sku}</strong>
             </div>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="removeProductItem(${index})" style="padding: 6px 10px; color: #dc2626; border-color: #fca5a5; background: #fef2f2; flex-shrink: 0; white-space: nowrap;" title="حذف هذا الصنف">
+            <button type="button" class="btn btn-secondary btn-sm btn-remove-prod" data-idx="${index}" style="padding: 6px 10px; color: #dc2626; border-color: #fca5a5; background: #fef2f2; flex-shrink: 0; white-space: nowrap;" title="حذف هذا الصنف">
               <i data-lucide="circle-x" class="ui-icon ui-icon-sm"></i>
               <span>حذف</span>
             </button>
           </div>
         `)
         .join('');
+      selectedProductsListEl.querySelectorAll('.btn-remove-prod').forEach((btn) => {
+        btn.addEventListener('click', () => window.removeProductItem(Number(btn.dataset.idx)));
+      });
+      if (typeof refreshIcons === 'function') refreshIcons(selectedProductsListEl);
       recalculateBrandShare();
     }
     window.removeProductItem = function(index) {
@@ -300,13 +304,6 @@
       window.closeProductModal();
       showToast(`تمت إضافة صنف ${sku} بنجاح`, 'success');
     };
-    // Modal listeners
-    const modalEl = document.getElementById('product-picker-modal');
-    if (modalEl) {
-      modalEl.addEventListener('click', (e) => {
-        if (e.target === modalEl) window.closeProductModal();
-      });
-    }
     const brandSelectEl = document.getElementById('picker-brand');
     const mainSelectEl = document.getElementById('picker-main-group');
     const subSelectEl = document.getElementById('picker-sub-group');

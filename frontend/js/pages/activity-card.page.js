@@ -150,7 +150,7 @@ const user = AuthManager.checkAuthGuard();
       allowCustomText: !isCoord,
       onSelect: (newBranchVal) => {
         syncSupplyingBranchFromDatabase(clientCombo ? clientCombo.getValue() : defaultClient, newBranchVal);
-        if (currentDeviceLocation && typeof requestDeviceLocation === 'function') {
+        if (getDeviceLocation() && typeof requestDeviceLocation === 'function') {
           requestDeviceLocation(newBranchVal).catch(() => {});
         }
       }
@@ -179,7 +179,10 @@ const user = AuthManager.checkAuthGuard();
 
     function handleActivitySelection(val) {
       const isMagazine = (val || '').trim() === 'فرشة مجلة';
-      if (magGroup) magGroup.style.display = isMagazine ? 'block' : 'none';
+      if (magGroup) {
+        magGroup.classList.toggle('is-hidden', !isMagazine);
+        magGroup.style.display = isMagazine ? 'block' : 'none';
+      }
       if (magStartInput) {
         magStartInput.required = isMagazine;
         if (!isMagazine) magStartInput.value = '';
@@ -244,6 +247,7 @@ const user = AuthManager.checkAuthGuard();
       }
     ];
 
+    let stagedPhotos = [];
     let renderActivityDetailView = () => {};
     let getDeviceLocation = () => null;
     let requestDeviceLocation = async () => null;
@@ -266,13 +270,15 @@ const user = AuthManager.checkAuthGuard();
 
     const ctx = {
       ADCO_CATALOGS, ActivityManager, AuthManager, CameraCompressor, user,
+      clientCombo, branchCombo, coordBranchCombo, activityCombo, activityTypeCombo,
+      countSelect, magStartInput, magEndInput, defaultBranch,
       timelineModal, lightboxModal, closureModal, closeClosureBtn, cancelClosureBtn, closureForm,
       getSelectedProducts: () => selectedProducts,
       setSelectedProducts: (arr) => { selectedProducts = arr; },
       getStagedPhotos: () => stagedPhotos,
       setStagedPhotos: (arr) => { stagedPhotos = arr; },
       getCurrentActivityId: () => activityId,
-      getBranchValue: () => (branchInput ? branchInput.value : ''),
+      getBranchValue: () => (branchCombo ? branchCombo.getValue() : defaultBranch),
       getDeviceLocation: () => getDeviceLocation(),
       requestDeviceLocation: (b) => requestDeviceLocation(b),
       renderActivityDetailView: (id) => renderActivityDetailView(id),
@@ -287,6 +293,7 @@ const user = AuthManager.checkAuthGuard();
     const gpsApi = global.ActivityCardGpsCamera.init(ctx);
     getDeviceLocation = gpsApi.getDeviceLocation;
     requestDeviceLocation = gpsApi.requestDeviceLocation;
+    ctx.getInitialPhotos = gpsApi.getInitialPhotos;
     if (activityId) {
       renderActivityDetailView(activityId);
       if (params.get('action') === 'followup') {

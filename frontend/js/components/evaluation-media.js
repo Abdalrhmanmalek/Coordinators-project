@@ -186,7 +186,7 @@
               </div>
               <div style="display: grid; grid-template-columns: 140px 1fr; gap: 14px; align-items: start;">
                 <div class="audit-thumb-wrap" data-img="${photoUrl}" data-title="${s.roundTitle || 'جولة متابعة'}" style="width: 140px; height: 110px; border-radius: 10px; overflow: hidden; border: 1px solid #e2e8f0; cursor: pointer; position: relative;">
-                  <img src="${photoUrl}" style="width: 100%; height: 100%; object-fit: cover;" alt="${s.roundTitle}" />
+                  <img src="${photoUrl}" style="width: 100%; height: 100%; object-fit: cover;" alt="${s.roundTitle}" loading="lazy" decoding="async" />
                   <span style="position: absolute; bottom: 4px; left: 4px; background: rgba(0,0,0,0.7); color: #fff; font-size: 0.65rem; padding: 2px 5px; border-radius: 4px;">تكبير</span>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 8px;">

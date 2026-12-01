@@ -787,13 +787,33 @@
 
 @media (max-width: 480px) {
   .circular-charts-row {
-    grid-template-columns: 1fr;
-    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
   }
 
   .circular-ring-card {
-    padding: 14px 16px;
-    gap: 14px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 10px 8px;
+    gap: 6px;
+  }
+
+  .circular-ring-card .ring-info {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .circular-ring-card .ring-title {
+    font-size: 0.74rem;
+  }
+
+  .circular-ring-card .ring-sub {
+    font-size: 0.66rem;
+  }
+
+  .circular-ring-card .ring-center-text {
+    font-size: 0.74rem;
   }
 
   .vbar-chart-grid,

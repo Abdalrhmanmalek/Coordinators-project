@@ -280,48 +280,53 @@ if (typeof window !== 'undefined') window.refreshIcons = refreshIcons;
     }
   }
 
-  function scan() {
-    document.querySelectorAll('input[type="password"]').forEach(enhance);
+  function scan(root) {
+    (root && root.querySelectorAll ? root : document).querySelectorAll('input[type="password"]').forEach(enhance);
   }
 
   function start() {
-    scan();
-    if (typeof MutationObserver !== 'undefined' && document && document.body) {
-      new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
-    }
+    scan(document);
+    if (typeof MutationObserver === 'undefined' || !document.body) return;
+    let pwTimer = null;
+    const roots = new Set();
+    new MutationObserver((muts) => {
+      muts.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) roots.add(n); }));
+      if (roots.size && !pwTimer) {
+        pwTimer = setTimeout(() => {
+          pwTimer = null;
+          roots.forEach((n) => { if (n.matches && n.matches('input[type="password"]')) enhance(n); scan(n); });
+          roots.clear();
+        }, 16);
+      }
+    }).observe(document.body, { childList: true, subtree: true });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
 
-// Auto-initialize icons across full DOM when document becomes interactive/ready
 if (typeof document !== 'undefined') {
-  const trigger = typeof window !== 'undefined' && typeof window.refreshIcons === 'function' ? window.refreshIcons : (typeof refreshIcons === 'function' ? refreshIcons : null);
+  const trigger = (typeof window !== 'undefined' && window.refreshIcons) || (typeof refreshIcons === 'function' ? refreshIcons : null);
   if (trigger) {
-    const startObserver = function () {
+    const startObserver = () => {
       if (typeof MutationObserver === 'undefined' || !document.body) return;
       let timer = null;
-      const obs = new MutationObserver(function (mutations) {
-        for (let i = 0; i < mutations.length; i++) {
-          if (mutations[i].addedNodes && mutations[i].addedNodes.length > 0) {
-            if (timer) clearTimeout(timer);
-            timer = setTimeout(function () { trigger(document.body); }, 16);
-            break;
-          }
+      const iconRoots = new Set();
+      new MutationObserver((muts) => {
+        muts.forEach((m) => m.addedNodes.forEach((n) => {
+          if (n.nodeType === 1 && n.querySelector && n.querySelector('[data-lucide]')) iconRoots.add(n);
+        }));
+        if (iconRoots.size && !timer) {
+          timer = setTimeout(() => {
+            timer = null;
+            iconRoots.forEach((r) => { if (r.isConnected) trigger(r); });
+            iconRoots.clear();
+          }, 16);
         }
-      });
-      obs.observe(document.body, { childList: true, subtree: true });
+      }).observe(document.body, { childList: true, subtree: true });
     };
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', function () {
-        trigger(document);
-        startObserver();
-      });
-    } else {
-      trigger(document);
-      startObserver();
-    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { trigger(document); startObserver(); });
+    else { trigger(document); startObserver(); }
   }
 }
 

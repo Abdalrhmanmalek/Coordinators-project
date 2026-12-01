@@ -4,6 +4,7 @@
 (function (global) {
   function initModals(ctx) {
     const { user, timelineModal, lightboxModal, closureModal, closeClosureBtn, cancelClosureBtn, closureForm, ActivityManager, getCurrentActivityId, renderActivityDetailView, formatDateTime, showToast } = ctx;
+    const renderStatusBadge = ctx.renderStatusBadge || global.renderStatusBadge || ((s) => `<span class="badge">${s}</span>`);
     document.getElementById('close-timeline-modal').addEventListener('click', () => timelineModal.classList.remove('active'));
     document.getElementById('close-lightbox-btn').addEventListener('click', () => lightboxModal.classList.remove('active'));
     lightboxModal.addEventListener('click', (e) => {
@@ -65,7 +66,7 @@
     }
 
     function openLightbox(photoObj, sessionObj) {
-      const isSupervisor = user && user.role === 'supervisor';
+      const isSupervisor = user && (user.role === 'supervisor' || user.role === 'marketing_manager');
       if (!isSupervisor) {
         showToast('معاينة وتكبير الصور الأصلية مقتصرة ومخصصة للمشرفين المعتمدين فقط', 'warning');
         return;
@@ -79,7 +80,7 @@
     }
 
     function renderTimelineModal(act) {
-      const isSupervisor = user && user.role === 'supervisor';
+      const isSupervisor = user && (user.role === 'supervisor' || user.role === 'marketing_manager');
       const sessions = act.followUpHistory || [];
       const mount = document.getElementById('timeline-sessions-mount');
       mount.innerHTML = sessions

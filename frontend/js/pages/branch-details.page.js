@@ -230,19 +230,24 @@
     }
 
     container.innerHTML = filtered
-      .map((act) => global.ActivityCardItem.render(act, { computeRating: Activity.computeOverallRating, renderStatusBadge }))
+      .map((act) => global.ActivityCardItem.render(act, { computeRating: (a) => Activity.computeOverallRating(a), renderStatusBadge }))
       .join('');
+
+    const navigateCardUrl = (url) => {
+      if (Router && typeof Router.navigateTo === 'function') Router.navigateTo(url);
+      else window.location.href = url;
+    };
 
     container.querySelectorAll('.activity-card-item').forEach((card) => {
       const actId = card.dataset.actId;
       card.addEventListener('click', (e) => {
         if (e.target.closest('.activity-card-action-bar')) return;
-        window.location.href = `./activity-details.html?id=${actId}`;
+        navigateCardUrl(`./activity-details.html?id=${actId}`);
       });
       card.addEventListener('keydown', (e) => {
         if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('.activity-card-action-bar')) {
           e.preventDefault();
-          window.location.href = `./activity-details.html?id=${actId}`;
+          navigateCardUrl(`./activity-details.html?id=${actId}`);
         }
       });
     });
@@ -251,7 +256,7 @@
       btn.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
-        window.location.href = `./activity-details.html?id=${btn.dataset.actId}&action=new-followup`;
+        navigateCardUrl(`./activity-details.html?id=${btn.dataset.actId}&action=new-followup`);
       });
     });
 
@@ -259,7 +264,15 @@
       btn.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
-        window.location.href = `./activity-details.html?id=${btn.dataset.actId}`;
+        navigateCardUrl(`./activity-details.html?id=${btn.dataset.actId}`);
+      });
+    });
+
+    container.querySelectorAll('.btn-card-closure-req').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        navigateCardUrl(`./activity-details.html?id=${btn.dataset.actId}&action=request-closure`);
       });
     });
 

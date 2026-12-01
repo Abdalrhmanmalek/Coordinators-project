@@ -176,7 +176,7 @@
                     </div>
                   </div>
                   <div class="top-card-medal" title="المركز ${rankLabel}">
-                    <img src="${assetsPrefix}images/${medal}" alt="المركز ${item.rank}" />
+                    <img src="${assetsPrefix}images/${medal}" alt="المركز ${item.rank}" loading="lazy" decoding="async" />
                   </div>
                 </div>
 
@@ -271,7 +271,9 @@
         })
         .join('');
     }
-    if (typeof window !== 'undefined' && typeof window.refreshIcons === 'function') window.refreshIcons();
+    if (typeof window !== 'undefined' && typeof window.refreshIcons === 'function') {
+      window.refreshIcons(document.querySelector('main') || document);
+    }
   }
 
   // Bind Month Selector (Item 10)
@@ -311,14 +313,18 @@
   // Bind Live Search Input (supports typing, clearing, paste, and enter)
   const searchInput = document.getElementById('lb-search-input');
   if (searchInput) {
+    let searchTimer = null;
     const handleSearch = (e) => {
       searchQuery = (e.target.value || '').trim();
       renderView();
     };
+    const handleSearchDebounced = (e) => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => handleSearch(e), 120);
+    };
 
-    searchInput.addEventListener('input', handleSearch);
+    searchInput.addEventListener('input', handleSearchDebounced);
     searchInput.addEventListener('search', handleSearch);
-    searchInput.addEventListener('keyup', handleSearch);
     searchInput.addEventListener('change', handleSearch);
   }
 

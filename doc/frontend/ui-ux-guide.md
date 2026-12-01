@@ -228,3 +228,11 @@ This master design guide defines the enterprise visual standards, clean light-mo
 - **Lucide Vector Icons Standard:** All UI icons use `<i data-lucide="..." class="ui-icon"></i>` rendered via `frontend/js/vendor/lucide.min.js` with `refreshIcons()` called after every dynamic DOM mount. Zero Unicode emojis are permitted.
 - **AVIF-Only Media Pipeline:** All raster images in `frontend/assets/images/` are strictly `.avif` (zero `.png`/`.jpg`/`.webp`). Client-side camera captures are compressed via `CameraCompressor` (`frontend/js/utils/camera-compressor.js`) with EXIF parsing via `frontend/js/utils/exif-parser.js`.
 - **CSS Cascade & Build Workflow:** Edit source stylesheets in `src/css/` and compile into `frontend/css/app.min.css` using `node scripts/build-css.js` (preserving strict 16-file cascade order).
+
+### 2.20 Mobile Icon-Only Navbar & Progressive Information Density (`< 768px` vs. `>= 1024px`)
+* **Mobile Icon-Only Section Navigation (`< 768px`):**
+  * Replaces text pill section titles and hamburger drawers with `.web-mobile-icon-nav` containing `.mobile-nav-icon-btn` Lucide buttons (each carrying `aria-label`, `title`, active `#0f766e` / `#f0fdfa` pill highlight + bottom dot indicator, and `.mobile-nav-badge` for pending review counts).
+  * Desktop viewports (`>= 992px`) preserve the symmetric 3-column grid navbar with full text+icon links centered.
+* **Progressive Desktop vs. Mobile Density Utilities:**
+  * **PC / Desktop (`>= 1024px`):** Displays wider multi-column grids (`minmax(360px, 1fr)` / `380px`), full table columns, and expanded metadata previews (`.desktop-only`, `.col-desktop-only`, `.branch-desktop-preview`, `.activity-desktop-note`) while preserving `1/N` share and supplying-branch privacy on outer branch/activity cards.
+  * **Mobile (`< 768px`):** Hides `.desktop-only` and `.col-desktop-only`, wraps `.filter-chips` cleanly without RTL edge clipping, enforces `min-width: 0` + `overflow-wrap: break-word` containment, and stacks `#1–#3` leaderboard podium cards below `540px` to prevent 3-character name truncation.

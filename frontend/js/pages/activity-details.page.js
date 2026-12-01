@@ -117,15 +117,16 @@
         currentActivity.closureStatus = 'pending_closure';
 
         if (!Array.isArray(currentActivity.followUpHistory)) currentActivity.followUpHistory = [];
+        const actorName = user.fullName || user.name || 'المنسق';
         currentActivity.followUpHistory.push({
           roundNumber: currentActivity.followUpHistory.length + 1,
           roundTitle: 'طلب إنهاء وتفكيك النشاط (قيد المراجعة)',
           timestamp: new Date().toISOString(),
-          uploadedBy: user.name,
+          uploadedBy: actorName,
           uploadedById: user.employeeId,
           reviewStatus: 'Under Review',
           sessionScore: null,
-          sessionNotes: `طلب إنهاء مقدم من ${user.name}: ${reason}${notes ? ' - ' + notes : ''}`,
+          sessionNotes: `طلب إنهاء مقدم من ${actorName}: ${reason}${notes ? ' - ' + notes : ''}`,
           closureRequest: true,
           reviewerName: null
         });
@@ -166,6 +167,15 @@
 
     document.getElementById('ad-client-title').textContent = currentActivity.client || 'نشاط ميداني';
     document.getElementById('ad-branch-text').textContent = currentActivity.branch || 'فرع الشركة';
+
+    const backBtn = document.getElementById('ad-back-btn');
+    if (backBtn) {
+      const fromParam = params.get('from');
+      const backUrl = fromParam === 'supervisor'
+        ? './supervisor-panel.html'
+        : `./branch-details.html?branch=${encodeURIComponent(currentActivity.branch || '')}&client=${encodeURIComponent(currentActivity.client || '')}`;
+      backBtn.setAttribute('href', backUrl);
+    }
 
     activeSelectedProducts = Array.isArray(currentActivity.products) && currentActivity.products.length > 0
       ? JSON.parse(JSON.stringify(currentActivity.products))

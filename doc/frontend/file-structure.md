@@ -1,4 +1,4 @@
-﻿# ADCO Field Operations Platform — Monorepo File Structure & Inventory
+# ADCO Field Operations Platform — Monorepo File Structure & Inventory
 
 > **Version:** 2.6.0  
 > **Company:** (ADCO) شركة الإسكندرية للكيماويات والمنظفات  
@@ -20,15 +20,15 @@ adco-field-app/
 │   └── README.md                         # Backend services & database overview
 │
 ├── doc/                     # Centralized technical documentation & regulatory references
-│   ├── references/
-│   │   └── لائحة مسابقة ومنهجية تقييم المنسقين الميدانيين - ADCO.pdf
-│   ├── ADCO-Frontend-Audit-Result.md
-│   ├── agent-guardrails.md
-│   ├── endpoints.md
-│   ├── evaluation.md
-│   ├── file-structure.md
-│   ├── system-architecture.md
-│   └── ui-ux-design-guide.md
+│   ├── frontend/
+│   │   ├── audit-result.md
+│   │   ├── file-structure.md
+│   │   ├── frontend-audit-report.md
+│   │   ├── guardrails.md
+│   │   ├── page-flow-diagram.md
+│   │   └── ui-ux-guide.md
+│   └── backend/
+│       └── architecture.md, api-contracts.md, evaluation.md, file-structure.md, guardrails.md, system-design.md, system-diagrams.md
 │
 ├── frontend/                 # Client PWA, static HTML5 pages, assets & JavaScript engines
 │   ├── assets/
@@ -47,12 +47,15 @@ adco-field-app/
 │   ├── pages/                # Standalone HTML5 application views
 │   ├── index.html            # Main application landing portal
 │   ├── manifest.json         # PWA Web App Manifest
-│   └── sw.js                 # PWA Service Worker (offline cache v11)
+│   ├── sw.js                 # PWA Service Worker (offline cache v29)
 │
 ├── scripts/                  # Production build pipeline and automated verification suites
 │   ├── build-css.js          # Cascading CSS compiler and minifier
+│   ├── lib/cdp-client.js     # Zero-dependency local static server & headless Chrome CDP wrapper
+│   ├── perf-benchmark.js     # Desktop & Mobile Web Vitals + SPA latency benchmark script
 │   ├── test_e2e_verification.js     # End-to-end automated regression test suite
-│   └── verify_workspace_paths.js   # Automated link, script, and import path integrity checker
+│   ├── verify_workspace_paths.js   # Automated link, script, and import path integrity checker
+│   └── visual-frontend-audit.js    # Automated multi-role, multi-viewport visual & interactive audit
 │
 ├── src/
 │   └── css/                  # 16 modular source stylesheets maintained in cascade order
@@ -107,7 +110,9 @@ All technical specifications, contracts, and style guides are centralized in `do
 | `doc/file-structure.md` | Inventory Report | Complete workspace inventory, directory architecture, and active file responsibility mapping. |
 | `doc/system-architecture.md` | Architecture Spec | Detailed technical specifications for 3-tier RBAC, data flows, and PostgreSQL 16 schema. |
 | `doc/ui-ux-design-guide.md` | Design System | Enterprise visual identity, color tokens, typography scales, persistent navbar specs, and accessibility standards. |
-| `doc/ADCO-Frontend-Audit-Result.md` | Codebase Audit | Comprehensive technical audit report of all frontend views, scripts, and stylesheets. |
+| `doc/frontend/audit-result.md` | Codebase Audit | Comprehensive technical audit report of all frontend views, scripts, and stylesheets. |
+| `doc/frontend/page-flow-diagram.md` | Navigation Map | Complete Mermaid role-based page flow, modal triggers, and Desktop vs. Mobile density matrix. |
+| `doc/frontend/frontend-audit-report.md` | QA & Perf Audit | Full interactive fix log, responsive refinements, Before/After performance table, and visual QA results. |
 | `doc/references/لائحة مسابقة ومنهجية تقييم المنسقين الميدانيين - ADCO.pdf` | Regulatory Doc | Official ADCO field coordinator contest bylaws and evaluation methodology regulations. |
 
 ---
@@ -118,7 +123,7 @@ All technical specifications, contracts, and style guides are centralized in `do
 |:---|:---|:---|
 | `frontend/index.html` | Presentation | Enterprise landing page with authentication gateways and system overview. |
 | `frontend/manifest.json` | PWA Configuration | Progressive Web App manifest configuring display, theme colors, and home-screen installability. |
-| `frontend/sw.js` | Service Worker | Service Worker providing offline asset caching (cache v11) and network fallback for field operations. |
+| `frontend/sw.js` | Service Worker | Service Worker providing offline asset caching (`adco-field-cache-v29`) and network fallback for field operations. |
 
 ---
 

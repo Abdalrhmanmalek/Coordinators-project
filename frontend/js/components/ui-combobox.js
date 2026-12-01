@@ -102,7 +102,6 @@ if (highlightedIndex >= filteredOptions.length) {
 highlightedIndex = 0;
 }
 
-const iconBase = getIconPrefix();
 dropdown.innerHTML = filteredOptions
 .map((opt, idx) => {
 const isSelected = opt === selectedValue;
@@ -110,11 +109,15 @@ const isHigh = idx === highlightedIndex;
 return `
 <div class="combobox-option ${isSelected ? 'selected' : ''} ${isHigh ? 'highlighted' : ''}" data-index="${idx}">
 <span>${highlightMatch(opt, query)}</span>
-${isSelected ? `<img src="${iconBase}check-circle-2.svg" class="ui-icon ui-icon-sm" alt="" />` : ''}
+${isSelected ? `<i data-lucide="check-circle-2" class="ui-icon ui-icon-sm"></i>` : ''}
 </div>
 `;
 })
 .join('');
+
+if (typeof window !== 'undefined' && typeof window.refreshIcons === 'function') {
+  window.refreshIcons(dropdown);
+}
 
 dropdown.querySelectorAll('.combobox-option').forEach((el) => {
 el.addEventListener('click', () => {

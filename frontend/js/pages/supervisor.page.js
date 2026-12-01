@@ -224,9 +224,18 @@
     }
 
     toggleCsBtn.addEventListener('click', () => {
-      const isVisible = customSearchPanel.style.display === 'block';
-      customSearchPanel.style.display = isVisible ? 'none' : 'block';
-      toggleCsBtn.classList.toggle('active', !isVisible);
+      const willShow = customSearchPanel.classList.contains('is-hidden');
+      customSearchPanel.classList.toggle('is-hidden', !willShow);
+      customSearchPanel.style.display = willShow ? 'block' : 'none';
+      toggleCsBtn.classList.toggle('active', willShow);
+    });
+
+    document.querySelectorAll('.filter-chip[data-st]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        statusFilter = chip.dataset.st || 'ALL';
+        syncSupFilterChipsUI();
+        renderList();
+      });
     });
 
     csApplyBtn.addEventListener('click', () => {

@@ -3,7 +3,16 @@
  */
 (function (global) {
   function create(ctx) {
-    const { ActivityManager, SupervisorEngine, ADCO_CATALOGS, modal, auditModal, roundSelect, spParentClientSelect, spBranchSelect, csClient, csBrand, csActivity, csType, csCoord, csMinScore, csCountBadge, getCurrentFilter, getSelectedBranchKey, getCustomSearchActive, getUser, renderSupervisorBranchCards, renderActivityAuditModal, showToast, refreshIcons } = ctx;
+    const {
+      ActivityManager, SupervisorEngine, ADCO_CATALOGS, modal, auditModal, roundSelect,
+      spParentClientSelect, spBranchSelect, csClient, csBrand, csActivity, csType, csCoord,
+      csMinScore, csCountBadge, getCurrentFilter, getSelectedBranchKey, getCustomSearchActive,
+      getUser, renderSupervisorBranchCards, renderActivityAuditModal, openSupervisorLightbox,
+      showToast, refreshIcons
+    } = ctx;
+    const formatDateTime = ctx.formatDateTime || global.formatDateTime || ((d) => String(d || ''));
+    const formatTwoWordName = ctx.formatTwoWordName || global.formatTwoWordName || ((n) => String(n || ''));
+    const renderStatusBadge = ctx.renderStatusBadge || global.renderStatusBadge || ((s) => `<span class="badge">${s}</span>`);
     return function renderList() {
       const statusFilter = getCurrentFilter();
       const selectedBranchKey = getSelectedBranchKey();
@@ -122,6 +131,7 @@
             <p style="margin: 0; font-size: 0.95rem;">لا توجد بطاقات في هذا التصنيف حالياً.</p>
           </div>
         `;
+        if (typeof refreshIcons === 'function') refreshIcons(container);
         return;
       }
 
@@ -176,21 +186,22 @@
 
                 <!-- Media row: Photo & Branch/Activity details -->
                 <div class="sp-card-media-row">
-                  <img src="${act.photoUrl || '../assets/images/fathalla-branch.avif'}" alt="${act.client}" class="supervisor-card-img" data-img="${act.photoUrl || '../assets/images/fathalla-branch.avif'}" data-title="${act.client}" onerror="this.onerror=null; this.src='../assets/images/fathalla-branch.avif';" style="width:96px; height:96px; border-radius:12px; object-fit:cover; flex-shrink:0; border:1px solid var(--adco-gray-200); cursor: pointer;" title="اضغط للتكبير والفحص عالي الدقة" />
+                  <img src="${act.photoUrl || '../assets/images/fathalla-branch.avif'}" alt="${act.client}" class="supervisor-card-img" loading="lazy" decoding="async" data-img="${act.photoUrl || '../assets/images/fathalla-branch.avif'}" data-title="${act.client}" onerror="this.onerror=null; this.src='../assets/images/fathalla-branch.avif';" style="width:96px; height:96px; border-radius:12px; object-fit:cover; flex-shrink:0; border:1px solid var(--adco-gray-200); cursor: pointer;" title="اضغط للتكبير والفحص عالي الدقة" />
                   <div class="sp-card-details-col">
                     <div class="sp-card-client-line">
-                      <strong class="sp-card-client-title">${act.client}</strong>
+                      <strong class="sp-card-client-title text-clamp-2">${act.client}</strong>
                       ${renderStatusBadge(act)}
                     </div>
                     <div class="branch-card-sub" style="margin-bottom:4px;">
                       <i data-lucide="map-pin" class="ui-icon ui-icon-xs"></i>
-                      <span>${act.branch}</span>
+                      <span class="text-clamp-1">${act.branch}</span>
                     </div>
                     <p class="sp-card-activity-line">النشاط: <strong>${act.activity || '-'} (${act.activityType || '-'} × ${act.activityCount || 1})</strong></p>
 
                     <p style="font-size:0.75rem; color:var(--adco-gray-600); margin:2px 0;">المنسق الميداني: <strong>${typeof formatTwoWordName === 'function' ? formatTwoWordName(act.coordinatorName) : act.coordinatorName}</strong></p>
-                    <p style="font-size:0.75rem; color:var(--adco-gray-600); margin:2px 0;">المشرف المعتمد: <strong>${act.reviewerName || 'أيمن الروبي'}</strong></p>
-                    <p class="sp-card-brands-line">العلامات: ${(act.brands || []).join('، ')} • حصة البراند: <span dir="ltr">${shareVal}</span> (${sharePct}%)</p>
+                    <p class="desktop-only" style="font-size:0.75rem; color:var(--adco-gray-600); margin:2px 0;">المشرف المعتمد: <strong>${act.reviewerName || 'أيمن الروبي'}</strong></p>
+                    <p class="sp-card-brands-line desktop-only">العلامات: ${(act.brands || []).join('، ')} • حصة البراند: <span dir="ltr">${shareVal}</span> (${sharePct}%)</p>
+                    ${act.supervisorNotes ? `<p class="desktop-only text-clamp-1" style="font-size:0.74rem; color:#0f766e; margin:3px 0 0;">${act.supervisorNotes}</p>` : ''}
                   </div>
                 </div>
               </div>

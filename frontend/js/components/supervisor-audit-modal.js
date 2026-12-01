@@ -4,6 +4,9 @@
 (function (global) {
   function create(ctx) {
     const { ActivityManager, openSupervisorLightbox, refreshIcons } = ctx;
+    const renderStatusBadge = ctx.renderStatusBadge || global.renderStatusBadge || ((s) => `<span class="badge">${s}</span>`);
+    const formatDateTime = ctx.formatDateTime || global.formatDateTime || ((d) => String(d || ''));
+    const formatTwoWordName = ctx.formatTwoWordName || global.formatTwoWordName || ((n) => String(n || ''));
     function renderActivityAuditModal(act) {
       const content = document.getElementById('audit-modal-content');
       const sessions = act.followUpHistory || [];
@@ -110,7 +113,7 @@
                   .map(
                     (p, pIdx) => `
                   <button type="button" class="followup-round-thumb sup-audit-thumb-btn" data-session-idx="${sIdx}" data-photo-idx="${pIdx}" title="عرض الصورة ${pIdx + 1} من ${roundPhotos.length}">
-                    <img src="${p.url || p.photoUrl}" alt="${s.roundTitle} - ${pIdx + 1}" onerror="this.onerror=null; this.src='../assets/images/fathalla-branch.avif';" />
+                    <img src="${p.url || p.photoUrl}" alt="${s.roundTitle} - ${pIdx + 1}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='../assets/images/fathalla-branch.avif';" />
                   </button>
                 `
                   )
@@ -218,17 +221,6 @@
       if (typeof refreshIcons === 'function') refreshIcons(content);
     }
 
-    // Filter Chips Event
-    document.querySelectorAll('.filter-chip').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        document.querySelectorAll('.filter-chip').forEach((c) => c.classList.remove('active'));
-        chip.classList.add('active');
-        statusFilter = chip.dataset.st;
-        renderList();
-      });
-    });
-
-    // Review Form Submit Handler
     return renderActivityAuditModal;
   }
   global.SupervisorAuditModal = { create };

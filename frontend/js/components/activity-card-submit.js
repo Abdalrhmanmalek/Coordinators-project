@@ -3,8 +3,16 @@
  */
 (function (global) {
   function initSubmit(ctx) {
-    const { ActivityManager, ADCO_CATALOGS, user, getSelectedProducts, getStagedPhotos, getCurrentActivityId, getDeviceLocation, requestDeviceLocation, showToast } = ctx;
-    document.getElementById('activity-form').addEventListener('submit', async (e) => {
+    const {
+      ActivityManager, ADCO_CATALOGS, user,
+      clientCombo, branchCombo, coordBranchCombo, activityCombo, activityTypeCombo,
+      countSelect, magStartInput, magEndInput, getInitialPhotos,
+      getSelectedProducts, getStagedPhotos, getCurrentActivityId,
+      getDeviceLocation, requestDeviceLocation, showToast, refreshIcons
+    } = ctx;
+    const form = document.getElementById('activity-form');
+    if (!form) return;
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       const clientVal = clientCombo.getValue();
@@ -80,7 +88,8 @@
         }));
 
         // Item 7: Multiple photos array per round
-        const photosPayload = initialProcessedPhotos.map((p) => ({
+        const photosSource = typeof getInitialPhotos === 'function' ? getInitialPhotos() : [];
+        const photosPayload = photosSource.map((p) => ({
           photoUrl: p.photoUrl,
           photoHash: p.photoHash || 'placeholder-hash',
           width: p.width || 1280,
@@ -126,11 +135,17 @@
         showToast('تم اعتماد النشاط وحفظه بنجاح داخل بطاقة الفرع', 'success');
         setTimeout(() => {
           const targetId = res.record ? (res.record.activityRef || res.record.id) : '';
-          window.location.href = `./activity-details.html?id=${encodeURIComponent(targetId)}`;
+          const nextUrl = `./activity-details.html?id=${encodeURIComponent(targetId)}`;
+          if (global.AppRouter && typeof global.AppRouter.navigateTo === 'function') {
+            global.AppRouter.navigateTo(nextUrl);
+          } else {
+            window.location.href = nextUrl;
+          }
         }, 400);
       } catch (err) {
         btn.disabled = false;
-        btn.innerHTML = `<i data-lucide="check-circle-2" class="ui-icon"></i><span>اعتماد وإرسال بطاقة النشاط</span>`;
+        btn.innerHTML = `<i data-lucide="check-circle-2" class="ui-icon"></i><span>إرسال النشاط</span>`;
+        if (typeof refreshIcons === 'function') refreshIcons(btn);
 
         // Item 6: Out-of-range confirmation dialog (< 500m)
         if (err.code === 'CONFIRM_OUT_OF_RANGE') {

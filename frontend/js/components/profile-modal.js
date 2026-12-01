@@ -49,8 +49,9 @@
       const role = user.role;
       const isManager = role === 'marketing_manager';
       const isCoordSup = role === 'coordinator_supervisor';
+      const isHttp = typeof window !== 'undefined' && /^https?:$/.test(window.location.protocol);
       const isSubPage = typeof window !== 'undefined' && window.location.pathname.includes('/pages/');
-      const assetsPrefix = isSubPage ? '../assets/' : './assets/';
+      const assetsPrefix = isHttp ? '/assets/' : (isSubPage ? '../assets/' : './assets/');
       const avatarSrc = isManager
         ? `${assetsPrefix}images/avatar-supervisor.avif`
         : `${assetsPrefix}images/avatar-coordinator.avif`;
@@ -325,18 +326,6 @@
         if (Auth && typeof Auth.logout === 'function') Auth.logout();
       });
     }
-  }
-
-  // Bulletproof delegated click listener across all SPA routes and Lucide SVG children
-  if (typeof document !== 'undefined' && !global.__adcoProfileClickBound) {
-    global.__adcoProfileClickBound = true;
-    document.addEventListener('click', (e) => {
-      const btn = e.target.closest('#navbar-profile-btn, #web-profile-trigger, [data-action="open-profile"]');
-      if (btn) {
-        e.preventDefault();
-        ProfileModal.open();
-      }
-    });
   }
 
   global.ProfileModal = ProfileModal;

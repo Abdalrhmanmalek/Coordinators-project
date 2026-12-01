@@ -143,7 +143,7 @@
                     <div class="timeline-thumbs-grid">
                       ${(s.photos || []).map((p, pIdx) => `
                         <div class="timeline-thumb-item inline-review-thumb" data-sidx="${sIdx}" data-pidx="${pIdx}" title="اضغط لتكبير الصورة">
-                          <img src="${p.photoUrl || act.photoUrl}" alt="${s.roundTitle}" onerror="this.onerror=null; this.src='../assets/images/fathalla-branch.avif';" />
+                          <img src="${p.photoUrl || act.photoUrl}" alt="${s.roundTitle}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='../assets/images/fathalla-branch.avif';" />
                         </div>
                       `).join('')}
                     </div>
@@ -264,13 +264,13 @@
             <div class="meta-row"><span>عدد النشاط:</span><strong>${act.activityCount || 1}</strong></div>
             <div class="meta-row"><span>العلامات التجارية (${brandCount}):</span><strong>${(act.brands || []).join(' ، ')}</strong></div>
             <div class="meta-row"><span>المنتج:</span><strong>${act.skuVariant}</strong></div>
-            ${act.magazineDate ? `<div class="meta-row"><span>تاريخ إصدار المجلة:</span><strong></strong></div>` : ''}
+            ${act.magazineDate ? `<div class="meta-row"><span>تاريخ إصدار المجلة:</span><strong>${act.magazineDate}</strong></div>` : ''}
             <div class="meta-row"><span>تاريخ إنشاء البطاقة:</span><strong dir="ltr">${formatDateTime(act.createdAt || act.timestamp)}</strong></div>
             <div class="meta-row" style="background: #f0fdf4; padding: 6px 10px; border-radius: 6px; border: 1px solid #bbf7d0;">
               <span>تاريخ وتوقيت بدء النشاط:</span>
               <div style="display: flex; align-items: center; gap: 8px;">
                 <strong dir="ltr" id="detail-start-date-val">${act.activityDateFormatted || (act.activityDate ? formatDateTime(act.activityDate) : formatDateTime(act.timestamp))}</strong>
-                ${(user && user.role === 'supervisor') ? `
+                ${(user && (user.role === 'supervisor' || user.role === 'marketing_manager')) ? `
                   <button type="button" class="btn btn-outline btn-xs" id="btn-edit-act-date" title="تعديل تاريخ بدء النشاط كمشرف" style="padding: 2px 8px; font-size: 0.72rem; cursor: pointer;">
                     تعديل التاريخ
                   </button>
@@ -317,7 +317,8 @@
             </div>
 
 ${global.ActivityCardDetailActions.renderCompletionAndRightPanel(act, user, formatDateTime)}`;
-      global.ActivityCardDetailActions.bindDetailEvents(ctx, act);
+      global.ActivityCardDetailActions.bindDetailEvents(ctx, act, sessions);
+      if (typeof ctx.refreshIcons === 'function') ctx.refreshIcons(document.getElementById('detail-card-mount'));
     };
   }
   global.ActivityCardDetailView = { create: createDetailView };

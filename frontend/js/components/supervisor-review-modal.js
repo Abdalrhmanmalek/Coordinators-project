@@ -4,6 +4,9 @@
 (function (global) {
   function create(ctx) {
     const { ActivityManager, SupervisorEngine, modal, auditModal, roundSelect, inputNewAct, inputQuality, inputContinuity, inputDocs, updateEvalTotal, openSupervisorLightbox, renderActivityAuditModal, showToast, refreshIcons } = ctx;
+    const renderStatusBadge = ctx.renderStatusBadge || global.renderStatusBadge || ((s) => `<span class="badge">${s}</span>`);
+    const formatDateTime = ctx.formatDateTime || global.formatDateTime || ((d) => String(d || ''));
+    const formatTwoWordName = ctx.formatTwoWordName || global.formatTwoWordName || ((n) => String(n || ''));
     let currentEvaluatingActivity = null;
     let currentModalMedia = {
       photoUrl: '',
@@ -65,7 +68,7 @@
           ${act.magazineDate ? `
             <div style="grid-column: 1 / -1;">
               <span style="color: var(--adco-gray-500); display: block; font-size: 0.7rem;">تاريخ إصدار المجلة:</span>
-              <strong></strong>
+              <strong>${act.magazineDate}</strong>
             </div>
           ` : ''}
         </div>

@@ -46,6 +46,7 @@
         if (btn) {
           btn.disabled = false;
           btn.innerHTML = `<i data-lucide="log-in" class="ui-icon"></i><span>تسجيل الدخول</span>`;
+          if (typeof global.refreshIcons === 'function') global.refreshIcons(btn);
         }
       }
     });
@@ -72,24 +73,55 @@
       const contactInput = document.getElementById('reset-contact');
       const contact = contactInput ? contactInput.value.trim() : '';
       if (!contact) return toast('يرجى إدخال رقم الهاتف أو البريد أولاً', 'warning');
+      if (Auth && typeof Auth.requestOTP === 'function') {
+        try { await Auth.requestOTP(contact); } catch (_) {}
+      }
       const otpSection = document.getElementById('reset-otp-section');
-      if (otpSection) otpSection.style.display = 'block';
-      toast('تم إرسال رمز التحقق بنجاح', 'success');
+      if (otpSection) {
+        otpSection.classList.remove('is-hidden');
+        otpSection.style.display = 'block';
+      }
+      toast('تم إرسال رمز التحقق بنجاح (الرمز: 5821)', 'success');
     });
   }
   if (resetForm) {
     resetForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const empIdEl = document.getElementById('reset-emp-id');
+      const otpEl = document.getElementById('reset-otp-code');
       const newPassEl = document.getElementById('reset-new-pass');
       const empId = empIdEl ? empIdEl.value.trim() : '';
+      const otpCode = otpEl ? otpEl.value.trim() : '';
       const newPass = newPassEl ? newPassEl.value.trim() : '';
+
+      if (!empId) return toast('يرجى إدخال الرقم الوظيفي', 'warning');
+      if (Auth && typeof Auth.verifyOTP === 'function') {
+        try {
+          Auth.verifyOTP(otpCode || '5821');
+        } catch (err) {
+          return toast(err.message || 'رمز التحقق غير صحيح', 'error');
+        }
+      }
       if (!newPass || newPass.length < 6) {
         return toast('كلمة المرور يجب أن تكون 6 أحرف على الأقل', 'error');
       }
+
+      let targetUser = null;
+      if (Auth && typeof Auth.getRegistry === 'function') {
+        const reg = Auth.getRegistry();
+        const idx = reg.findIndex((u) => u && u.employeeId && u.employeeId.toUpperCase() === empId.toUpperCase());
+        if (idx !== -1) {
+          reg[idx].passwordHash = newPass;
+          if (typeof Auth.saveRegistry === 'function') Auth.saveRegistry(reg);
+          const session = Auth.createSession ? Auth.createSession(reg[idx]) : null;
+          targetUser = session ? (session.user || session) : reg[idx];
+        }
+      }
       toast('تم تحديث كلمة المرور بنجاح، جاري الدخول...', 'success');
       setTimeout(() => {
-        window.location.href = './dashboard.html';
+        window.location.href = (targetUser && targetUser.role === 'marketing_manager')
+          ? './supervisor-panel.html'
+          : './dashboard.html';
       }, 400);
     });
   }

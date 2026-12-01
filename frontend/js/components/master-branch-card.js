@@ -16,16 +16,18 @@
     const branchUrl = `./branch-details.html?branch=${encodeURIComponent(bg.branch)}&client=${encodeURIComponent(bg.client)}`;
     const branchIdAttr = bg.branchId || bg.branch || '';
     const clientIdAttr = bg.clientId || bg.client || '';
+    const typesCount = bg.activityTypes ? bg.activityTypes.size : 0;
+    const brandsCount = bg.brands ? bg.brands.size : 0;
 
     return `
       <div class="branch-master-card ${isSelected ? 'active-branch-filter' : ''}" data-branch="${bg.branch}" data-client="${bg.client}" data-branch-id="${branchIdAttr}" data-client-id="${clientIdAttr}" data-href="${branchUrl}" role="button" tabindex="0" title="اضغط لعرض تفاصيل الفرع وأنشطته">
         <div>
           <div class="branch-card-top">
             <div>
-              <h4 class="branch-card-title">${bg.client}</h4>
+              <h4 class="branch-card-title text-clamp-2">${bg.client}</h4>
               <div class="branch-card-sub">
                 <i data-lucide="map-pin" class="ui-icon ui-icon-xs"></i>
-                <span>${bg.branch}</span>
+                <span class="text-clamp-1">${bg.branch}</span>
               </div>
             </div>
           </div>
@@ -39,13 +41,18 @@
               <span class="branch-meta-label">المشرف المسؤول</span>
               <span class="branch-meta-val" title="${bg.supervisorName}">${bg.supervisorName}</span>
             </div>
-            <div class="branch-meta-item full-span">
+            <div class="branch-meta-item full-span desktop-only">
               <span class="branch-meta-label">الموقع الجغرافي للفرع</span>
               <span class="branch-meta-val">
                 <i data-lucide="map-pin" class="ui-icon ui-icon-xs"></i>
                 <span>${bg.locationLabel}</span>
               </span>
             </div>
+          </div>
+
+          <div class="branch-desktop-preview desktop-only">
+            <span class="badge badge-mint">وسائل العرض: ${typesCount || 1}</span>
+            <span class="badge badge-secondary">العلامات النشطة: ${brandsCount || 1}</span>
           </div>
         </div>
 

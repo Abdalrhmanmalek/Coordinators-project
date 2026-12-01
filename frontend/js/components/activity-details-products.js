@@ -10,21 +10,20 @@
     const shareBadge = document.getElementById('ad-edit-brand-share-badge');
     if (!mount) return;
 
-    if (getActiveProducts().length === 0) {
-      mount.innerHTML = '<span style="font-size: 0.8rem; color: #94a3b8;">لم يتم اختيار أصناف بعد. اضغط "إضافة صنف جديد" أعلاه.</span>';
+    const list = getActiveProducts();
+    if (list.length === 0) {
+      mount.innerHTML = '<span style="font-size: 0.8rem; color: #94a3b8;">لم يتم اختيار أصناف بعد. اضغط "إضافة منتج" أعلاه.</span>';
       return;
     }
 
-    const uniqueBrands = [...new Set(getActiveProducts().map((p) => p.brand).filter(Boolean))];
-
-    mount.innerHTML = activeSelectedProducts
+    mount.innerHTML = list
       .map((p, idx) => `
-        <div style="display: flex; justify-content: space-between; align-items: center; background: #ffffff; padding: 6px 12px; border: 1px solid #e2e8f0; border-radius: 8px;">
-          <div>
+        <div style="display: flex; justify-content: space-between; align-items: center; background: #ffffff; padding: 6px 12px; border: 1px solid #e2e8f0; border-radius: 8px; gap: 8px;">
+          <div style="min-width: 0;">
             <strong style="color: #0f766e; font-size: 0.82rem;">${p.brand}</strong>
             <span style="color: #475569; font-size: 0.82rem; margin-right: 6px;">${p.skuItem || p.sku}</span>
           </div>
-          <button type="button" class="btn btn-secondary btn-xs btn-remove-sku" data-idx="${idx}" style="color: #ef4444;">
+          <button type="button" class="btn btn-secondary btn-xs btn-remove-sku" data-idx="${idx}" style="color: #ef4444; flex-shrink: 0;">
             حذف
           </button>
         </div>
@@ -34,7 +33,9 @@
     mount.querySelectorAll('.btn-remove-sku').forEach((btn) => {
       btn.addEventListener('click', () => {
         const idx = Number(btn.dataset.idx);
-        activeSelectedProducts.splice(idx, 1);
+        const updated = [...getActiveProducts()];
+        updated.splice(idx, 1);
+        setActiveProducts(updated);
         renderSelectedProductsList();
       });
     });
@@ -52,7 +53,7 @@
     const subSel = document.getElementById('ad-picker-sub');
     const skuSel = document.getElementById('ad-picker-sku');
 
-    const catalogHierarchy = {
+    const defaultHierarchy = {
       'فلفيتا': {
         'معطرات أقمشة': {
           'مركز 1 لتر': [
@@ -91,6 +92,7 @@
         }
       }
     };
+    const catalogHierarchy = (Catalogs && Catalogs.productHierarchy) || defaultHierarchy;
 
     function populateSelect(el, items) {
       if (!el) return;

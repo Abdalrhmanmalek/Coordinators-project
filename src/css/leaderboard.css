@@ -872,3 +872,17 @@
     font-size: 0.84rem;
   }
 }
+
+@media (max-width: 540px) {
+  .top-cards-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  .top-card.rank-1,
+  .top-card.rank-2,
+  .top-card.rank-3 {
+    grid-column: 1 / -1 !important;
+    padding: 12px 14px !important;
+  }
+}

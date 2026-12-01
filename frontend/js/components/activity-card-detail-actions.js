@@ -26,7 +26,7 @@
                     ? `تم اعتماد إنهاء النشاط وتفكيك المعروضات وإغلاق دورته الميدانية بنجاح.`
                     : act.closureRequested
                     ? `تم تقديم طلب إنهاء وتفكيك النشاط بتاريخ ${formatDateTime(act.closureRequestedAt || act.timestamp)} وبانتظار اعتماد المشرف.`
-                    : (user && user.role === 'supervisor')
+                    : (user && (user.role === 'supervisor' || user.role === 'marketing_manager'))
                     ? `يمكنك كمشرف إنهاء وتفكيك هذا النشاط فورياً في أي وقت دون الحاجة لطلب مسبق من المنسق.`
                     : `عند انتهاء مدة العرض أو المهرجان أو تفكيك الستاند، يرجى تقديم طلب إنهاء مع تحديد السبب.`
                 }
@@ -48,7 +48,7 @@
                   ${act.closureNotes && act.closureNotes !== act.closureReasonType ? `<div style="margin-top: 4px; color: #78350f;"><strong>ملاحظات المنسق:</strong> ${act.closureNotes}</div>` : ''}
                 </div>
                 ${
-                  (user && user.role === 'supervisor')
+                  (user && (user.role === 'supervisor' || user.role === 'marketing_manager'))
                     ? `
                   <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                     <button type="button" class="btn btn-primary btn-sm" id="btn-detail-accept-closure">
@@ -67,7 +67,7 @@
                   : `
                 <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;">
                   ${
-                    (user && user.role === 'supervisor')
+                    (user && (user.role === 'supervisor' || user.role === 'marketing_manager'))
                       ? `
                     <button type="button" class="btn btn-danger-subtle btn-sm" id="btn-detail-direct-close" style="width: auto;">
                       <i data-lucide="x-circle" class="ui-icon ui-icon-sm"></i>
@@ -142,7 +142,7 @@
       `;
 
   }
-  function bindDetailEvents(ctx, act) {
+  function bindDetailEvents(ctx, act, sessions = []) {
     const { ActivityManager, user, renderTimelineModal, timelineModal, closureModal, openLightbox, renderActivityDetailView, showToast } = ctx;
       const followupInput = document.getElementById('followup-camera-input');
       document.querySelectorAll('.btn-trigger-followup, #btn-add-followup, #btn-add-followup-top, #btn-add-followup-bottom').forEach((btn) => {

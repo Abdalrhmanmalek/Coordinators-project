@@ -158,27 +158,27 @@ const Auth = global.AuthManager || global.AuthService;
         .map(
           (r, idx) => `
           <tr>
-            <td style="color:#64748b; font-weight:700;">${idx + 1}</td>
+            <td class="col-desktop-only" style="color:#64748b; font-weight:700;">${idx + 1}</td>
             <td style="font-family:monospace; font-weight:700;">
               <a href="./activity-card.html?id=${r.id}" style="color:var(--adco-green-deep); text-decoration:none;">
                 ${r.id}
               </a>
             </td>
-            <td>${r.coordinatorName}</td>
-            <td>${r.client}</td>
+            <td class="col-desktop-only">${r.coordinatorName}</td>
+            <td class="col-desktop-only">${r.client}</td>
             <td>${r.branch}</td>
             <td style="font-weight:700; color:var(--adco-green-deep);">${r.singleBrand}</td>
-            <td style="text-align:center;">
+            <td class="col-desktop-only" style="text-align:center;">
               <span class="share-pill" dir="ltr">${r.brandShareFormatted}</span>
             </td>
             <td style="font-weight:700;">${r.activity || '-'}</td>
-            <td>${r.activityType || '-'}</td>
-            <td style="text-align:center; font-weight:800;">${r.activityCount || 1}</td>
-            <td style="font-size:0.8rem; white-space:nowrap;" dir="ltr">${r.activityStartDate || '-'}</td>
-            <td style="font-size:0.8rem; white-space:nowrap;" dir="ltr">
+            <td class="col-desktop-only">${r.activityType || '-'}</td>
+            <td class="col-desktop-only" style="text-align:center; font-weight:800;">${r.activityCount || 1}</td>
+            <td class="col-desktop-only" style="font-size:0.8rem; white-space:nowrap;" dir="ltr">${r.activityStartDate || '-'}</td>
+            <td class="col-desktop-only" style="font-size:0.8rem; white-space:nowrap;" dir="ltr">
               ${r.activityEndDate ? r.activityEndDate : (r.isClosed ? 'منتهي ومفكك' : '<span class="badge badge-mint" style="font-size:0.7rem;">نشط ومستمر</span>')}
             </td>
-            <td style="text-align:center;" dir="ltr">${r.magazineStartDate && r.magazineEndDate ? `${r.magazineStartDate} إلى ${r.magazineEndDate}` : (r.magazineDate || '-')}</td>
+            <td class="col-desktop-only" style="text-align:center;" dir="ltr">${r.magazineStartDate && r.magazineEndDate ? `${r.magazineStartDate} إلى ${r.magazineEndDate}` : (r.magazineDate || '-')}</td>
             <td style="font-weight:800; color:#92400e; background:#fffbeb;">
               <i data-lucide="star" class="ui-icon ui-icon-sm" style="vertical-align:middle;"></i>
               ${r.overallRatingBadge}
@@ -188,9 +188,9 @@ const Auth = global.AuthManager || global.AuthService;
                 ${r.status}
               </span>
             </td>
-            <td style="font-weight:600; color:#0f172a;">${r.reviewerName || '-'}</td>
-            <td style="font-size:0.78rem; color:#475569;" dir="ltr">${r.reviewedAtFormatted || '-'}</td>
-            <td>
+            <td class="col-desktop-only" style="font-weight:600; color:#0f172a;">${r.reviewerName || '-'}</td>
+            <td class="col-desktop-only" style="font-size:0.78rem; color:#475569;" dir="ltr">${r.reviewedAtFormatted || '-'}</td>
+            <td class="col-desktop-only">
               ${
                 r.isClosed
                   ? `<span class="badge badge-success" style="font-size:0.74rem;">منتهي ومفكك</span>`
@@ -199,7 +199,7 @@ const Auth = global.AuthManager || global.AuthService;
                   : `<span class="badge badge-mint" style="font-size:0.74rem;">نشط ومستمر</span>`
               }
             </td>
-            <td style="max-width:200px; overflow:hidden; text-overflow:ellipsis;">${r.supervisorNotes || '-'}</td>
+            <td class="col-desktop-only" style="max-width:200px; overflow:hidden; text-overflow:ellipsis;">${r.supervisorNotes || '-'}</td>
           </tr>
         `
         )
@@ -207,7 +207,12 @@ const Auth = global.AuthManager || global.AuthService;
       if (typeof refreshIcons === 'function') refreshIcons(tbody);
     }
 
-    [searchInput, fltClient, fltBrand, fltActivity, fltActivityType, fltStatus, fltClosure, fltDateFrom, fltDateTo].forEach((el) => {
+    let searchTimer = null;
+    searchInput.addEventListener('input', () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(renderGrid, 120);
+    });
+    [fltClient, fltBrand, fltActivity, fltActivityType, fltStatus, fltClosure, fltDateFrom, fltDateTo].forEach((el) => {
       el.addEventListener('change', renderGrid);
       el.addEventListener('input', renderGrid);
     });

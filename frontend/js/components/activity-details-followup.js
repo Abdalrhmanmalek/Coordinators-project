@@ -180,7 +180,7 @@
           roundNumber: nextRoundNum,
           roundTitle: `جولة المتابعة رقم ${nextRoundNum}`,
           timestamp: new Date().toISOString(),
-          uploadedBy: user.name,
+          uploadedBy: user.fullName || user.name || 'المنسق الميداني',
           uploadedById: user.employeeId,
           reviewStatus: 'Under Review',
           sessionScore: null,
@@ -208,8 +208,15 @@
         // Persist update
         if (Activity && typeof Activity.updateActivity === 'function') {
           Activity.updateActivity(currentActivity.id, currentActivity);
-        } else if (global.ActivityStore && typeof global.ActivityStore.save === 'function') {
-          global.ActivityStore.save(currentActivity);
+        } else if (Activity && typeof Activity.saveAllActivities === 'function') {
+          const all = Activity.getAllActivities ? Activity.getAllActivities() : [];
+          const idx = all.findIndex((a) => a.id === currentActivity.id);
+          if (idx !== -1) {
+            all[idx] = currentActivity;
+            Activity.saveAllActivities(all);
+          }
+        } else if (global.ActivityStore && typeof global.ActivityStore.updateActivity === 'function') {
+          global.ActivityStore.updateActivity(currentActivity.id, currentActivity);
         }
 
         showToast(`تمت إضافة جولة المتابعة رقم ${nextRoundNum} بنجاح!`, 'success');

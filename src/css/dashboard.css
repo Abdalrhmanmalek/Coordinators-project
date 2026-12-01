@@ -683,32 +683,27 @@
   .filter-bar,
   .filter-chips {
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding-bottom: 0.25rem;
+    gap: 6px;
+    overflow: visible;
+    padding-bottom: 4px;
     width: 100%;
     justify-content: flex-start;
-  }
-
-  .filter-bar::-webkit-scrollbar,
-  .filter-chips::-webkit-scrollbar {
-    display: none;
   }
 
   .filter-bar .filter-chip,
   .filter-chips .filter-chip {
     flex-shrink: 0;
     white-space: nowrap;
-    height: 38px;
-    padding: 0 0.85rem;
+    min-height: 36px;
+    padding: 4px 10px;
+    font-size: 0.78rem;
     border-radius: 999px;
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 5px;
+    max-width: 100%;
   }
 }
 
@@ -901,4 +896,51 @@
   color: var(--adco-gray-600);
   font-size: 0.75rem;
   white-space: nowrap;
+}
+
+/* Progressive Density: Desktop card previews & filter layout */
+.branch-desktop-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 10px;
+  margin-bottom: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  color: #475569;
+}
+
+.branch-desktop-preview span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.activity-desktop-note {
+  margin: 6px 0 10px;
+  padding: 6px 10px;
+  background: #f8fafc;
+  border-right: 3px solid var(--adco-green-primary);
+  border-radius: 6px;
+  font-size: 0.78rem;
+  color: #475569;
+  line-height: 1.4;
+}
+
+@media (min-width: 1024px) {
+  .branch-cards-grid {
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  }
+
+  .activity-cards-grid {
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  }
+
+  #sup-filter-toolbar.filter-drawer-collapsible.is-open .responsive-form-grid,
+  #sp-filter-drawer.filter-drawer-collapsible.is-open .responsive-form-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }

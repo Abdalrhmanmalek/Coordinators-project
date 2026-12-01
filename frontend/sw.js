@@ -1,4 +1,4 @@
-const CACHE_NAME = 'adco-field-cache-v28';
+const CACHE_NAME = 'adco-field-cache-v29';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -34,6 +34,8 @@ const ASSETS_TO_CACHE = [
   './js/components/activity-card-item.js',
   './js/components/filter-dropdown.js',
   './js/components/profile-modal.js',
+  './js/components/navbar.js',
+  './js/components/router-lifecycle.js',
   './js/app.js',
   './pages/login.html',
   './pages/signup-wizard.html',

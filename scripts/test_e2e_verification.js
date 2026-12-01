@@ -41,7 +41,9 @@ assert(appJs.includes('navigateTo(targetUrl'), 'app.js contains SPA router navig
 assert(appJs.includes('updateActiveNavLink(cleanUrl)'), 'app.js updates active link in-place');
 assert(appJs.includes("'الإشراف'"), 'Supervisor link label includes concise الإشراف');
 assert(appJs.includes("'التقارير'"), 'Supervisor link label includes concise التقارير');
-assert(appJs.includes('web-mobile-center-title'), 'app.js contains web-mobile-center-title container');
+assert(appJs.includes('web-mobile-icon-nav'), 'app.js contains icon-only mobile navbar strip (.web-mobile-icon-nav)');
+assert(appJs.includes('mobile-nav-icon-btn'), 'app.js renders .mobile-nav-icon-btn icon buttons');
+assert(appJs.includes('aria-label="${link.label}"'), 'app.js includes accessible aria-label on mobile icon buttons');
 assert(appJs.includes('getPageTitle(path)'), 'app.js dynamically derives page title instead of hardcoding brand');
 assert(!appJs.includes('<span class="wmct-name">(ADCO)'), 'app.js does NOT hardcode brand in mobile center title');
 
@@ -51,7 +53,7 @@ const nb = fs.readFileSync(nbPath, 'utf8');
 
 assert(nb.includes("window.AppRouter.renderTopNavbar()"), 'navbar.js delegates to AppRouter.renderTopNavbar');
 assert(nb.includes("document.getElementById('app-navbar')"), 'navbar.js contains mount-once guard');
-assert(!nb.includes('<span class="wmct-name">(ADCO)'), 'navbar.js does NOT hardcode brand in mobile center title');
+assert(nb.includes('web-mobile-icon-nav'), 'navbar.js supports icon-only mobile navbar');
 
 // 4. Check CSS in app.min.css
 const cssPath = path.resolve(__dirname, '../frontend/css/app.min.css');
