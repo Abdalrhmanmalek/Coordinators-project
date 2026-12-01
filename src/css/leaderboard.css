@@ -482,6 +482,12 @@
   box-sizing: border-box;
 }
 
+.ranking-row .cell-stat,
+.ranking-table-head .col-stat,
+.ranking-table-head .col-rank {
+  white-space: nowrap;
+}
+
 .ranking-row:last-child {
   border-bottom: none;
 }

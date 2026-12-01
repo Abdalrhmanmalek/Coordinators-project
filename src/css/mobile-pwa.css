@@ -63,33 +63,55 @@
     white-space: nowrap;
   }
 
-  .btn,
-  button:not(.mobile-nav-icon-btn):not(.status-counter-btn) {
-    min-height: 40px;
+  .btn:not(.btn-xs):not(.btn-sm):not(.status-counter-btn):not(.filter-chip):not(.mobile-nav-icon-btn):not(.eval-quick-btn):not(.rev-quick-status-btn),
+  .btn-primary:not(.btn-xs):not(.btn-sm),
+  .btn-secondary:not(.btn-xs):not(.btn-sm),
+  .btn-outline:not(.btn-xs):not(.btn-sm),
+  .btn-danger:not(.btn-xs):not(.btn-sm),
+  .filter-toggle-btn,
+  button[type="submit"]:not(.btn-xs):not(.btn-sm) {
+    min-height: 46px !important;
+    padding: 0.7rem 1.15rem !important;
+    font-size: 0.95rem !important;
+    font-weight: 700 !important;
+    border-radius: 12px !important;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 
-  .branch-meta-grid,
-  .activity-meta-grid {
-    gap: 6px !important;
+  .btn-xs,
+  .btn-sm,
+  .btn-danger-subtle,
+  .close-modal-btn,
+  .stepper-btn,
+  .filter-chip,
+  .status-counter-btn,
+  .eval-loc-link,
+  .sp-s46,
+  button:not(.mobile-nav-icon-btn):not(.pw-toggle-btn):not([data-pw-toggle]):not(.followup-staged-remove):not(.eval-quick-btn):not(.rev-quick-status-btn) {
+    min-height: 44px !important;
   }
 
-  .branch-card-header,
-  .activity-card-header {
-    gap: 8px !important;
+  .btn .ui-icon,
+  .btn svg,
+  .filter-toggle-btn .ui-icon,
+  .filter-toggle-btn svg {
+    width: 20px;
+    height: 20px;
   }
 
-  .branch-hero-title-group h2,
-  .branch-title-link,
-  .branch-name {
-    font-size: 0.96rem !important;
-    line-height: 1.35 !important;
+  .close-modal-btn,
+  .stepper-btn {
+    min-width: 44px !important;
   }
 
   .branch-status-counters {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
     gap: 3px !important;
   }
 
   .status-counter-btn {
+    min-width: 0 !important;
     padding: 6px 2px !important;
   }
 

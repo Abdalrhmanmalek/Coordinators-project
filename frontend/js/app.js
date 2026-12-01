@@ -225,6 +225,7 @@
 
             <!-- Center (Mobile < 768px): Sleek Icon-Only Navigation Strip -->
             <nav class="web-mobile-icon-nav" id="web-mobile-icon-nav" role="navigation" aria-label="التنقل السريع" data-active-title="${pageTitle}">
+              <span class="mobile-nav-slider" id="mobile-nav-slider" aria-hidden="true"></span>
               ${navLinks
                 .map((link) => {
                   const isActive = path.includes(link.id) || (link.id === 'dashboard' && (path.endsWith('/') || path.endsWith('/index.html')));
@@ -286,6 +287,7 @@
       if (typeof global.refreshIcons === 'function') {
         global.refreshIcons(mount);
       }
+      this.updateActiveNavLink(path);
 
       return mount.querySelector('header');
     }

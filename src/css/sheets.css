@@ -6,34 +6,51 @@
 /* Sheets Table Full-Bleed Grid */
 .grid-scroll-wrapper {
   overflow-x: auto;
+  overflow-y: auto;
+  max-height: 70vh;
+  -webkit-overflow-scrolling: touch;
   background: #ffffff;
   border: 1px solid var(--adco-gray-200);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
   width: 100%;
+  position: relative;
 }
 
 .sheets-grid {
-  width: 100%;
-  border-collapse: collapse;
+  width: max-content;
+  min-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: 0.85rem;
   text-align: right;
-  min-width: 1100px;
 }
 
-.sheets-grid th {
-  background: #f8fafc;
-  color: var(--adco-gray-700);
+.sheets-grid thead th {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #f1f5f9;
+  color: #0f172a;
   font-weight: 700;
-  padding: 12px 14px;
-  border-bottom: 2px solid var(--adco-gray-200);
+  padding: 0.75rem 1rem;
+  border-bottom: 2px solid #cbd5e1;
   white-space: nowrap;
 }
 
 .sheets-grid td {
-  padding: 12px 14px;
+  padding: 0.75rem 1rem;
   border-bottom: 1px solid var(--adco-gray-200);
   color: var(--adco-gray-800);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.sheets-grid td.sheet-notes-cell {
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .sheets-grid tr:hover td {
@@ -246,16 +263,15 @@
   }
 
   .sheets-grid {
+    width: max-content;
     min-width: 100%;
-    font-size: 0.76rem;
+    font-size: 0.8rem;
   }
 
-  .sheets-grid th,
+  .sheets-grid thead th,
   .sheets-grid td {
-    padding: 8px 6px;
-    max-width: 140px;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    padding: 0.65rem 0.85rem;
+    white-space: nowrap;
   }
 }
 

@@ -199,7 +199,7 @@ const Auth = global.AuthManager || global.AuthService;
                   : `<span class="badge badge-mint" style="font-size:0.74rem;">نشط ومستمر</span>`
               }
             </td>
-            <td class="col-desktop-only" style="max-width:200px; overflow:hidden; text-overflow:ellipsis;">${r.supervisorNotes || '-'}</td>
+            <td class="col-desktop-only sheet-notes-cell" title="${(r.supervisorNotes || '-').replace(/"/g, '&quot;')}">${r.supervisorNotes || '-'}</td>
           </tr>
         `
         )

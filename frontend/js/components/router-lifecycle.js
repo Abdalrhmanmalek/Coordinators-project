@@ -139,7 +139,7 @@
         const src = s.getAttribute('src');
         if (src) {
           if (!shouldSkipLoadedScript(src)) {
-            scriptsToLoad.push(src.replace(/\?v=\d+/, '') + '?v=10');
+            scriptsToLoad.push(src.replace(/\?v=\d+/, '') + '?v=11');
           }
         } else if (s.textContent && !s.textContent.includes('scrollRestoration')) {
           inlineScripts.push(s.textContent);
@@ -204,7 +204,7 @@
     if ('caches' in global) {
       caches.keys().then((keys) => {
         keys.forEach((key) => {
-          if (key !== 'adco-field-cache-v29') caches.delete(key).catch(() => {});
+          if (key !== 'adco-field-cache-v30') caches.delete(key).catch(() => {});
         });
       }).catch(() => {});
     }
@@ -241,6 +241,27 @@
     return 'dashboard';
   }
 
+  let _sliderResizeBound = false;
+  function syncMobileNavSlider() {
+    const mobileNav = document.getElementById('web-mobile-icon-nav');
+    const slider = document.getElementById('mobile-nav-slider');
+    if (!mobileNav || !slider) return;
+    if (!_sliderResizeBound && typeof window !== 'undefined') {
+      _sliderResizeBound = true;
+      window.addEventListener('resize', () => {
+        if (typeof window.requestAnimationFrame === 'function') window.requestAnimationFrame(syncMobileNavSlider);
+      });
+    }
+    const activeBtn = mobileNav.querySelector('.mobile-nav-icon-btn.active');
+    if (!activeBtn || mobileNav.offsetParent === null) {
+      slider.style.opacity = '0';
+      return;
+    }
+    slider.style.width = `${activeBtn.offsetWidth}px`;
+    slider.style.transform = `translate3d(${activeBtn.offsetLeft}px, 0, 0)`;
+    slider.style.opacity = '1';
+  }
+
   function updateActiveNavLink(currentPath, router) {
     const activeId = resolveActiveNavId(currentPath);
     const navbar = document.getElementById('app-navbar') || document.querySelector('.web-top-navbar') || document.querySelector('.top-navbar');
@@ -259,6 +280,12 @@
       const pageTitle = router.getPageTitle(currentPath);
       const mobileNav = document.getElementById('web-mobile-icon-nav');
       if (mobileNav) mobileNav.setAttribute('data-active-title', pageTitle);
+    }
+
+    if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+      window.requestAnimationFrame(syncMobileNavSlider);
+    } else {
+      syncMobileNavSlider();
     }
   }
 
@@ -296,8 +323,8 @@
       return global.ProfileModal.open(user);
     }
     const scriptUrl = appScriptSrc
-      ? new URL('./components/profile-modal.js?v=10', appScriptSrc).href
-      : (window.location.pathname.includes('/pages/') ? '../js/components/profile-modal.js?v=10' : './js/components/profile-modal.js?v=10');
+      ? new URL('./components/profile-modal.js?v=11', appScriptSrc).href
+      : (window.location.pathname.includes('/pages/') ? '../js/components/profile-modal.js?v=11' : './js/components/profile-modal.js?v=11');
     const s = document.createElement('script');
     s.src = scriptUrl;
     s.onload = () => {

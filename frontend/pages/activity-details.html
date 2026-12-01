@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -9,7 +9,7 @@
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     window.scrollTo(0, 0);
   </script>
-    <link rel="stylesheet" href="../css/app.min.css?v=10" />
+    <link rel="stylesheet" href="../css/app.min.css?v=11" />
     <link rel="icon" type="image/avif" href="../assets/images/ADCO-logo.avif" />
 <script src="../js/vendor/lucide.min.js"></script>
 </head>
@@ -119,15 +119,18 @@
           </label>
 
           <div id="ad-sku-edit-container" class="is-hidden" style="margin-top: 12px; padding: 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;">
-            <div class="ad-sku-edit-header-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 12px; flex-wrap: wrap;">
-              <span style="font-size: 0.84rem; font-weight: 700; color: #334155;">الأصناف المسجلة:</span>
+            <div class="ad-sku-edit-header-row">
+              <div>
+                <span style="font-size: 0.88rem; font-weight: 800; color: #0f172a; display: block;">الأصناف المشاركة في النشاط</span>
+                <span style="font-size: 0.76rem; color: #64748b;">يمكنك تبديل أي منتج حالي، إضافة منتج جديد بجانبه، أو حذف صنف من القائمة.</span>
+              </div>
               <button type="button" class="btn btn-primary btn-sm" id="ad-open-product-modal-btn">
-                <i data-lucide="plus" class="ui-icon ui-icon-xs"></i>
-                <span>إضافة منتج</span>
+                <i data-lucide="plus" class="ui-icon ui-icon-sm"></i>
+                <span>إضافة منتج جديد</span>
               </button>
             </div>
-            <div id="ad-edit-selected-products-mount" style="display: flex; flex-direction: column; gap: 8px;">
-              <!-- Selected products pills -->
+            <div id="ad-edit-selected-products-mount" class="ad-edit-products-list">
+              <!-- Selected products cards -->
             </div>
           </div>
         </div>
@@ -164,7 +167,7 @@
   <div class="modal-overlay" id="ad-product-picker-modal">
     <div class="modal-content modal-card">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-        <strong style="color: var(--adco-green-deep); font-size: 1.05rem;">إضافة صنف جديد عبر المستويات الأربعة</strong>
+        <strong id="ad-picker-modal-title" style="color: var(--adco-green-deep); font-size: 1.05rem;">إضافة منتج جديد عبر المستويات الأربعة</strong>
         <button type="button" class="btn btn-secondary btn-xs" id="ad-close-product-modal-btn">إلغاء</button>
       </div>
       <div style="display: flex; flex-direction: column; gap: 12px;">
@@ -257,9 +260,9 @@
   <script src="../js/services/activity-lifecycle.service.js"></script>
   <script src="../js/components/activity-card-item.js"></script>
   <script src="../js/activity-manager.js"></script>
-  <script src="../js/components/profile-modal.js?v=10"></script>
+  <script src="../js/components/profile-modal.js?v=11"></script>
   <script src="../js/components/router-lifecycle.js"></script>
-  <script src="../js/app.js?v=10"></script>
+  <script src="../js/app.js?v=11"></script>
   <script src="../js/components/activity-details-hero.js"></script>
   <script src="../js/components/activity-details-timeline.js"></script>
   <script src="../js/components/activity-details-products.js"></script>

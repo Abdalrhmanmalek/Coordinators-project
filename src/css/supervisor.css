@@ -1347,25 +1347,38 @@
 .gps-comparison-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: 0.6rem;
+  align-items: stretch;
   margin-bottom: 10px;
-}
-
-@media (max-width: 480px) {
-  .gps-comparison-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 .gps-loc-card {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 10px;
-  padding: 9px 10px;
+  padding: 10px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 5px;
+  min-width: 0;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.gps-loc-card .sp-s46 {
+  margin-top: auto;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   gap: 4px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  font-size: 0.72rem;
+  white-space: nowrap;
 }
 
 .gps-loc-card.gps-loc-coordinator {
@@ -1411,6 +1424,10 @@
   font-weight: 700;
   color: #0f766e;
   font-family: monospace;
+  direction: ltr;
+  text-align: left;
+  word-break: break-word;
+  overflow-wrap: anywhere;
   letter-spacing: 0.01em;
 }
 
@@ -1461,27 +1478,31 @@
 
 .rev-quick-status-group {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  align-items: stretch;
 }
 
 .rev-quick-status-btn {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 8px 6px;
-  border-radius: 10px;
+  gap: 0.35rem;
+  min-height: 68px;
+  padding: 0.65rem 0.4rem;
+  border-radius: 14px;
   border: 1.5px solid #cbd5e1;
   background: #ffffff;
   color: #475569;
   font-family: inherit;
-  font-size: 0.76rem;
+  font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
   line-height: 1.2;
   text-align: center;
+  white-space: nowrap;
   box-sizing: border-box;
 }
 
@@ -1493,9 +1514,10 @@
   white-space: nowrap;
 }
 
-.rev-quick-status-btn .ui-icon {
-  width: 14px;
-  height: 14px;
+.rev-quick-status-btn .ui-icon,
+.rev-quick-status-btn svg {
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
   margin: 0;
 }
@@ -1535,12 +1557,11 @@
 
 @media (max-width: 480px) {
   .rev-quick-status-group {
-    gap: 6px;
+    gap: 0.45rem;
   }
   .rev-quick-status-btn {
-    padding: 7px 4px;
-    font-size: 0.7rem;
-    gap: 4px;
+    padding: 0.6rem 0.25rem;
+    font-size: 0.8rem;
   }
 }
 

@@ -327,18 +327,22 @@
 
 .eval-gps-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  align-items: stretch;
 }
 
 .eval-loc-box {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
-  padding: 14px 16px;
+  padding: 12px 10px;
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
+  height: 100%;
+  box-sizing: border-box;
 }
 
 .eval-loc-box.coordinator {
@@ -350,19 +354,25 @@
 }
 
 .eval-loc-title {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 800;
   color: #334155;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
 }
 
 .eval-loc-coords {
-  font-size: 0.88rem;
-  font-weight: 800;
+  font-size: 0.74rem;
+  font-weight: 700;
   color: #0f172a;
   font-family: monospace;
+  direction: ltr;
+  text-align: left;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
 .eval-loc-link {
@@ -372,8 +382,16 @@
   text-decoration: none;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 4px;
-  margin-top: 4px;
+  margin-top: auto;
+  padding: 6px 8px;
+  min-height: 44px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  box-sizing: border-box;
+  white-space: nowrap;
 }
 
 .eval-loc-link:hover {
@@ -425,24 +443,38 @@
 
 .eval-quick-btn-group {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  align-items: stretch;
 }
 
 .eval-quick-btn {
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 9px 8px;
-  border-radius: 10px;
+  gap: 0.35rem;
+  min-height: 68px;
+  padding: 0.65rem 0.4rem;
+  border-radius: 14px;
   border: 1.5px solid #cbd5e1;
   background: #ffffff;
   color: #334155;
-  font-size: 0.8rem;
-  font-weight: 800;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  line-height: 1.2;
   cursor: pointer;
-  transition: all 0.18s ease;
+  box-sizing: border-box;
+  transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.eval-quick-btn .ui-icon,
+.eval-quick-btn svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
 }
 
 .eval-quick-btn:hover {

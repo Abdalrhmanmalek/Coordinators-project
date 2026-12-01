@@ -173,8 +173,16 @@
               capturedAt: new Date().toISOString()
             }];
 
+        const rawProducts = getActiveProducts() || [];
+        if (toggleSku && toggleSku.checked && rawProducts.length === 0) {
+          showToast('يجب الإبقاء على منتج واحد على الأقل قبل حفظ المتابعة', 'warning');
+          return;
+        }
+        const cleanedProducts = rawProducts.map(({ _changeTag, ...rest }) => rest);
+
         const nextRoundNum = (currentActivity.followUpHistory ? currentActivity.followUpHistory.length : 1) + 1;
-        const brandsForThisRound = [...new Set(getActiveProducts().map((p) => p.brand).filter(Boolean))];
+        const brandsForThisRound = [...new Set(cleanedProducts.map((p) => p.brand).filter(Boolean))];
+        const silentBrandShare = brandsForThisRound.length > 0 ? Number((1 / brandsForThisRound.length).toFixed(4)) : 1;
 
         const newSession = {
           roundNumber: nextRoundNum,
@@ -193,7 +201,8 @@
           sessionNotes: 'تم رفع المتابعة الميدانية وهي بانتظار مراجعة وتوجيهات مدير التسويق.',
           reviewerName: null,
           brands: brandsForThisRound.length > 0 ? brandsForThisRound : currentActivity.brands,
-          products: getActiveProducts(),
+          brandShare: silentBrandShare,
+          products: cleanedProducts,
           location: newFollowUpLocation,
           photos: photosToSubmit
         };
@@ -203,6 +212,9 @@
         }
         currentActivity.followUpHistory.push(newSession);
         currentActivity.roundsCount = currentActivity.followUpHistory.length;
+        currentActivity.brands = newSession.brands;
+        currentActivity.brandShare = silentBrandShare;
+        currentActivity.products = cleanedProducts;
         currentActivity.status = 'Under Review'; // Mark under review upon new submission
 
         // Persist update
